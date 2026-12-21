@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>마꾸니 라멘&amp;덮밥 · 당근카페 홍보 시안</title>
+<style>
+:root { --bg:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6; --text:#111214; --quiet:#6B7078; --key:#111214; --on-key:#FFFFFF; --accent:#FF6F0F; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; padding:16px 16px 40px; }
+.wrap { max-width:680px; margin:0 auto; display:grid; gap:14px; }
+.card { background:var(--card); border-radius:20px; padding:20px; }
+.badge { display:inline-block; background:var(--accent); color:#fff; font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px; margin-bottom:10px; }
+h1 { margin:0 0 6px; font-size:22px; line-height:1.3; }
+.sub { margin:0; font-size:13px; color:var(--quiet); }
+h2 { margin:0 0 12px; font-size:16px; }
+.gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+@media (min-width:580px) { .gallery { grid-template-columns:repeat(4,1fr); } }
+.photo-item { background:var(--fill); border-radius:12px; overflow:hidden; cursor:pointer; }
+.photo-item img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+.photo-cap { padding:7px 8px; font-size:12px; color:var(--quiet); text-align:center; }
+.post-title { background:var(--fill); border-radius:12px; padding:12px 14px; font-size:15px; font-weight:700; margin-bottom:14px; }
+.story p { margin:0 0 12px; font-size:15px; line-height:1.68; }
+.story p:last-child { margin-bottom:0; }
+.tiers { display:grid; gap:8px; }
+.tier { background:var(--fill); border-radius:12px; padding:13px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.tier.main { background:var(--key); color:var(--on-key); }
+.tier.main .tier-desc { color:#D4D7DD; }
+.tier-name { font-size:15px; font-weight:700; margin-bottom:2px; }
+.tier-desc { font-size:13px; color:var(--quiet); }
+.tier-price { font-size:16px; font-weight:800; white-space:nowrap; }
+.info-row { display:grid; gap:8px; font-size:14px; }
+.info-item { background:var(--fill); border-radius:12px; padding:11px 14px; }
+.info-label { font-size:12px; color:var(--quiet); margin-bottom:3px; }
+.modal { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+.modal.open { display:flex; }
+.modal img { max-width:100%; max-height:85vh; border-radius:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <span class="badge">경남생활 혜택방 · 김해·양산</span>
+    <h1>마꾸니 라멘&amp;덮밥 장유코아점 홍보 시안</h1>
+    <p class="sub">실제 카페에 올라가는 사진 4장 흐름과 스토리 본문 예시입니다.</p>
+  </section>
+  <section class="card">
+    <h2>1. 사진 4장 구성 (누르면 크게 보입니다)</h2>
+    <div class="gallery">
+      <div class="photo-item" onclick="openModal('img/makkuni_01.jpg')"><img src="img/makkuni_01.jpg" alt="표지"><div class="photo-cap">① 표지</div></div>
+      <div class="photo-item" onclick="openModal('img/makkuni_02.jpg')"><img src="img/makkuni_02.jpg" alt="실제 매장"><div class="photo-cap">② 실제 매장</div></div>
+      <div class="photo-item" onclick="openModal('img/makkuni_03.png')"><img src="img/makkuni_03.png" alt="라멘과 덮밥"><div class="photo-cap">③ 라멘·덮밥</div></div>
+      <div class="photo-item" onclick="openModal('img/makkuni_04.png')"><img src="img/makkuni_04.png" alt="회원 서비스"><div class="photo-cap">④ 회원 서비스</div></div>
+    </div>
+  </section>
+  <section class="card story">
+    <h2>2. 실제 게시 글 시안</h2>
+    <div class="post-title">[광고][김해] 장유 코아상가 마꾸니 라멘, 회원분들께 사이드 한 접시 내어 주신대요</div>
+    <p>이 글은 경남생활 혜택방 회원을 위해 마련한 동네 가게 제휴 안내입니다. 카페 회원에게만 보입니다.</p>
+    <p>장유 코아상가 쪽에서 혼밥하기 좋거나 아이랑 가볍게 한 끼 해결할 곳 찾으실 때, 베스트월드 104호에 있는 마꾸니 라멘&amp;덮밥 장유코아점을 눈여겨보시면 좋겠습니다.</p>
+    <p>가게 문을 열고 들어가면 깔끔한 나무 테이블에 은은한 육수 냄새부터 반겨 줍니다. 1992년부터 이어온 레시피답게 진하게 우려낸 라멘 국물에 큼직한 차슈와 반숙 계란이 올라가고, 바삭하게 튀긴 돈카츠 덮밥이랑 소바, 카레까지 골고루 있어 가족끼리 입맛이 달라도 한 자리에서 고르기 편합니다.</p>
+    <p>사장님께서 우리 카페 회원분들께는 12월 23일부터 1월 5일까지 작은 인사를 전하고 싶다고 하셨습니다. 라멘이나 덮밥을 주문하실 때 "경남생활 혜택방 보고 왔다"고 말씀하시면, 갓 튀긴 가라아게나 군교자, 음료 중 한 가지를 무료로 얹어 드립니다. 홀에서 드실 때는 물론이고 집으로 포장해 가실 때도 회원 1인 1회 똑같이 챙겨 드린다고 합니다.</p>
+    <p>위치는 경남 김해시 능동로155번길 10-21, 베스트월드 104호(장유 코아상가)이고 상가 주차장도 이용 가능합니다. 매장 전화는 055) OOO-OOOO(확인 후 기입)이며, 저녁 8시 30분 전후까지 영업합니다. 정확한 브레이크타임과 휴무일은 확인되는 대로 적겠습니다.</p>
+    <p>주소·가게 전화 외에 외부 링크나 QR은 카페 규칙상 빼 두었습니다. 궁금한 점은 위 전화나 댓글, 당근 채팅으로 남겨 주시고, 들러 보신 회원분들은 어떤 사이드 고르셨는지 후기 한 줄 부탁드립니다.</p>
+  </section>
+  <section class="card">
+    <h2>3. 가격대별 노출 구조 (월 기준)</h2>
+    <div class="tiers">
+      <div class="tier"><div><div class="tier-name">라이트</div><div class="tier-desc">김해·양산 게시판 글 1건 + 댓글 끌올 1회</div></div><div class="tier-price">10,000원</div></div>
+      <div class="tier main"><div><div class="tier-name">스탠다드 (추천)</div><div class="tier-desc">글 2건(라멘편·덮밥포장편) + 상단 고정글 2회 + 주 1회 끌올</div></div><div class="tier-price">20,000원</div></div>
+      <div class="tier"><div><div class="tier-name">플러스</div><div class="tier-desc">글 3건 + 상단 고정글 2주 연속 + 주 1회 끌올</div></div><div class="tier-price">30,000원</div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>4. 가게 기본 정보</h2>
+    <div class="info-row">
+      <div class="info-item"><div class="info-label">주소</div><div>경남 김해시 능동로155번길 10-21, 베스트월드 104호 (장유 코아상가)</div></div>
+      <div class="info-item"><div class="info-label">매장 전화</div><div>사장님 확인 후 기입 예정</div></div>
+    </div>
+  </section>
+</div>
+<div class="modal" id="modal" onclick="this.classList.remove('open')"><img id="modalImg" src="" alt=""></div>
+<script>function openModal(s){document.getElementById('modalImg').src=s;document.getElementById('modal').classList.add('open');}</script>
+</body>
+</html>

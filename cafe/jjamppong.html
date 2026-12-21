@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>해물천지 진짬뽕집 · 당근카페 홍보 시안</title>
+<style>
+:root { --bg:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6; --text:#111214; --quiet:#6B7078; --key:#111214; --on-key:#FFFFFF; --accent:#FF6F0F; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; padding:16px 16px 40px; }
+.wrap { max-width:680px; margin:0 auto; display:grid; gap:14px; }
+.card { background:var(--card); border-radius:20px; padding:20px; }
+.badge { display:inline-block; background:var(--accent); color:#fff; font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px; margin-bottom:10px; }
+h1 { margin:0 0 6px; font-size:22px; line-height:1.3; }
+.sub { margin:0; font-size:13px; color:var(--quiet); }
+h2 { margin:0 0 12px; font-size:16px; }
+.gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+@media (min-width:580px) { .gallery { grid-template-columns:repeat(4,1fr); } }
+.photo-item { background:var(--fill); border-radius:12px; overflow:hidden; cursor:pointer; }
+.photo-item img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+.photo-cap { padding:7px 8px; font-size:12px; color:var(--quiet); text-align:center; }
+.post-title { background:var(--fill); border-radius:12px; padding:12px 14px; font-size:15px; font-weight:700; margin-bottom:14px; }
+.story p { margin:0 0 12px; font-size:15px; line-height:1.68; }
+.story p:last-child { margin-bottom:0; }
+.tiers { display:grid; gap:8px; }
+.tier { background:var(--fill); border-radius:12px; padding:13px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.tier.main { background:var(--key); color:var(--on-key); }
+.tier.main .tier-desc { color:#D4D7DD; }
+.tier-name { font-size:15px; font-weight:700; margin-bottom:2px; }
+.tier-desc { font-size:13px; color:var(--quiet); }
+.tier-price { font-size:16px; font-weight:800; white-space:nowrap; }
+.info-row { display:grid; gap:8px; font-size:14px; }
+.info-item { background:var(--fill); border-radius:12px; padding:11px 14px; }
+.info-label { font-size:12px; color:var(--quiet); margin-bottom:3px; }
+.modal { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+.modal.open { display:flex; }
+.modal img { max-width:100%; max-height:85vh; border-radius:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <span class="badge">경남생활 혜택방 · 김해·양산</span>
+    <h1>해물천지 진짬뽕집 홍보 시안</h1>
+    <p class="sub">실제 카페에 올라가는 사진 4장 흐름과 스토리 본문 예시입니다.</p>
+  </section>
+  <section class="card">
+    <h2>1. 사진 4장 구성 (누르면 크게 보입니다)</h2>
+    <div class="gallery">
+      <div class="photo-item" onclick="openModal('img/jjamppong_01.jpg')"><img src="img/jjamppong_01.jpg" alt="표지"><div class="photo-cap">① 표지</div></div>
+      <div class="photo-item" onclick="openModal('img/jjamppong_02.png')"><img src="img/jjamppong_02.png" alt="웍 조리"><div class="photo-cap">② 웍 불맛</div></div>
+      <div class="photo-item" onclick="openModal('img/jjamppong_03.png')"><img src="img/jjamppong_03.png" alt="한 상 차림"><div class="photo-cap">③ 한 상 차림</div></div>
+      <div class="photo-item" onclick="openModal('img/jjamppong_04.png')"><img src="img/jjamppong_04.png" alt="군만두·페트음료 서비스"><div class="photo-cap">④ 회원 서비스</div></div>
+    </div>
+  </section>
+  <section class="card story">
+    <h2>2. 실제 게시 글 시안</h2>
+    <div class="post-title">[광고][김해] 율하에서 불맛 제대로 내는 진짬뽕집, 3만 원 이상 드시면 군만두나 음료 드린대요</div>
+    <p>이 글은 경남생활 혜택방 회원을 위해 마련한 동네 가게 제휴 안내입니다. 카페 회원에게만 보입니다.</p>
+    <p>요즘 날이 부쩍 추워져서 그런지, 점심시간만 되면 얼큰한 국물 생각이 제일 먼저 납니다. 얼마 전 관동동 율하카페길 쪽을 지나다 들른 해물천지 진짬뽕집 이야기를 먼저 꺼내 보려 합니다.</p>
+    <p>이 집은 주방에서 센 불로 웍을 돌릴 때부터 냄새가 다릅니다. 홍합이랑 오징어, 새우가 아낌없이 들어가는데도 국물이 텁텁하지 않고 칼칼하게 넘어갑니다. 요즘 짬뽕 한 그릇 시키면 건더기만 많고 국물 맛이 따로 노는 곳도 많은데, 여기는 면 다 먹고 밥 한 공기 말아 먹기 딱 좋은 맛입니다.</p>
+    <p>사장님과 경남생활 혜택방 이야기를 나누다가, 우리 방 회원분들 오시면 그냥 보내기 아쉽다고 먼저 선물을 하나 내어 주셨습니다. 12월 23일부터 1월 5일까지 딱 2주 동안, 3만 원 이상 식사하시면서 "경남생활 혜택방 보고 왔다"고 한 마디만 하시면 바삭하게 구운 군만두 서비스 또는 페트병 중간 크기 음료수 중 원하시는 한 가지를 무료로 드립니다. 짬뽕 국물에 군만두를 적셔 드셔도 좋고, 시원한 음료수로 입가심하셔도 좋습니다.</p>
+    <p>가게는 경남 김해시 율하카페길 5-8에 있고, 오전 11시부터 밤 9시까지 문을 엽니다. 문의·포장 전화는 055) 314-9558이고, 브레이크타임과 휴무일은 사장님 확인 후 바로 채워 넣을 예정입니다. 홀 식사뿐 아니라 포장도 편하게 됩니다.</p>
+    <p>가게 주소·전화 외에 외부 링크나 QR은 카페 규칙상 적지 않았습니다. 궁금하신 점은 위 전화나 이 글 댓글, 당근 채팅으로 편하게 물어보세요. 다녀오신 분들은 군만두랑 짬뽕 어땠는지 댓글로 한 줄씩 남겨 주시면 동네 회원분들께 큰 참고가 됩니다.</p>
+  </section>
+  <section class="card">
+    <h2>3. 가격대별 노출 구조 (월 기준)</h2>
+    <div class="tiers">
+      <div class="tier"><div><div class="tier-name">라이트</div><div class="tier-desc">김해·양산 게시판 글 1건 + 댓글 끌올 1회</div></div><div class="tier-price">10,000원</div></div>
+      <div class="tier main"><div><div class="tier-name">스탠다드 (추천)</div><div class="tier-desc">글 2건(불맛편·외식포장편) + 상단 고정글 2회 + 주 1회 끌올</div></div><div class="tier-price">20,000원</div></div>
+      <div class="tier"><div><div class="tier-name">플러스</div><div class="tier-desc">글 3건 + 상단 고정글 2주 연속 + 주 1회 끌올</div></div><div class="tier-price">30,000원</div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>4. 가게 기본 정보</h2>
+    <div class="info-row">
+      <div class="info-item"><div class="info-label">주소</div><div>경남 김해시 율하카페길 5-8</div></div>
+      <div class="info-item"><div class="info-label">매장 전화</div><div>055) 314-9558</div></div>
+    </div>
+  </section>
+</div>
+<div class="modal" id="modal" onclick="this.classList.remove('open')"><img id="modalImg" src="" alt=""></div>
+<script>function openModal(s){document.getElementById('modalImg').src=s;document.getElementById('modal').classList.add('open');}</script>
+</body>
+</html>
