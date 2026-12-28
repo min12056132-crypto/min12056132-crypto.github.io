@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>카페 1·2 챌린지 개설 키트</title>
+<style>
+:root {
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --line: #E5E7EB;
+  --text: #111827;
+  --muted: #6B7280;
+  --key: #111827;
+  --on-key: #FFFFFF;
+  --orange: #FF6F0F;
+  --green: #16A34A;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+}
+button, textarea { font-family: inherit; }
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+}
+.top-inner { max-width: 720px; margin: 0 auto; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.title-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 17px; letter-spacing: -0.02em; }
+.badge { font-size: 11.5px; font-weight: 700; color: var(--orange); background: #FFF1E6; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.progress { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.progress strong { color: var(--green); }
+.tabs { display: flex; gap: 8px; }
+.tab {
+  flex: 1;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab.active { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.wrap { max-width: 720px; margin: 12px auto 72px; padding: 0 12px; }
+.path {
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #9A3412;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.panel[hidden] { display: none; }
+.cafe-head { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+.cafe-name { font-size: 12.5px; font-weight: 800; color: var(--orange); margin: 0 0 2px; }
+.cafe-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.steps { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+.step-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.step-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.step-tag { display: inline-block; font-size: 11.5px; font-weight: 800; background: var(--key); color: #FFFFFF; padding: 3px 8px; border-radius: 999px; }
+.done-btn {
+  min-width: 88px;
+  height: 44px;
+  border-radius: 11px;
+  border: 1.5px solid #D1D5DB;
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.done-btn.on { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.img-box { background: var(--fill); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.img-link { display: block; }
+.img-box img { display: block; width: 100%; height: auto; -webkit-user-drag: element; }
+.img-actions { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--fill); }
+.img-row { display: flex; gap: 6px; }
+.img-row .btn { flex: 1; min-width: 0; padding: 0 6px; }
+.img-hint { font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.4; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.btn.full { width: 100%; }
+.btn.save { min-height: 50px; font-size: 15.5px; }
+.board-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.board-chip .field-label { color: #9A3412; }
+.board-chip .chip { font-size: 15px; font-weight: 800; color: #9A3412; }
+.field { background: var(--fill); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+.field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.field-label { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.copy-btn { min-width: 78px; padding: 0 14px; font-size: 14px; }
+textarea.copy-ta {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  padding: 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(16px);
+  max-width: calc(100vw - 32px);
+  background: var(--key);
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+  z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 420px) {
+  .field { padding: 10px; }
+  .card { padding: 12px; }
+  textarea.copy-ta { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <div class="title-main">
+        <h1>카페 1·2 챌린지 개설 키트</h1>
+        <span class="badge">12/29 화요일 · 챌린지 2종</span>
+      </div>
+      <div class="progress">올림 <strong id="doneCnt">0</strong> / <span id="totCnt">4</span></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="챌린지 선택">
+      <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="panel-c1" data-tab="c1">1호 · 물 마시기</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="panel-c2" data-tab="c2">2호 · 걷기</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="path">당근 앱 → 카페 → 챌린지 탭 → 만들기 → 아래 순서대로 저장·복사</div>
+
+  <section class="panel" id="panel-c1" role="tabpanel" aria-label="1호 · 물 마시기">
+    <div class="cafe-head">
+      <p class="cafe-name">1호 경남생활 혜택방</p>
+      <h2 class="cafe-title">하루 물 5잔, 컵만 찍기</h2>
+    </div>
+    <div class="steps">
+    <article class="card step" id="step-c1_s1">
+      <div class="step-head">
+        <h3><span class="step-tag">Step 1</span> 챌린지 개설</h3>
+        <button type="button" class="done-btn" data-done="c1_s1" aria-pressed="false">올림 체크</button>
+      </div>
+      <div class="img-box">
+        <a class="img-link" href="images/c1_cover_water5cups.jpg" target="_blank" rel="noopener" aria-label="하루 물 5잔, 컵만 찍기 표지 사진 크게 보기"><img src="images/c1_cover_water5cups.jpg" alt="하루 물 5잔, 컵만 찍기 표지 사진" draggable="true" decoding="async" loading="eager"></a>
+        <div class="img-actions">
+          <a class="btn primary full save" href="images/c1_cover_water5cups.jpg" download="1호_물5잔_표지.jpg" data-save="c1_cover_water5cups.jpg">사진 저장</a>
+          <div class="img-row">
+            <a class="btn" href="images/c1_cover_water5cups.jpg" target="_blank" rel="noopener">새 창 보기</a>
+            <button type="button" class="btn" data-copyurl="images/c1_cover_water5cups.jpg">이미지 주소 복사</button>
+          </div>
+          <div class="img-hint">사진을 길게 눌러 저장해도 돼요 · 파일 이름 1호_물5잔_표지.jpg</div>
+        </div>
+      </div>
+      <div class="board-chip"><span class="field-label">추천 게시판</span><span class="chip">생활 썰·고민</span></div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">제목</span>
+          <button type="button" class="btn copy-btn primary" data-copy="fld-c1_s1-title" data-label="제목">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c1_s1-title" aria-label="제목" readonly rows="1" spellcheck="false">하루 물 5잔, 컵만 찍기</textarea>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">소개글</span>
+          <button type="button" class="btn copy-btn primary" data-copy="fld-c1_s1-body" data-label="소개글">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c1_s1-body" aria-label="소개글" readonly rows="12" spellcheck="false">얼굴이나 동네나 집 내부가 나올 필요 없이 책상 위 물컵이나 보온병만 찍는 가벼운 물 마시기 모임입니다.
+ㅤ
+겨울철에는 춥다 보니 물을 덜 마시기 쉬워 딱 5잔만 챙겨 마셔도 오늘 성공으로 칩니다.
+ㅤ
+맹물도 좋고 보리차나 둥글레차처럼 따뜻하게 우린 차도 괜찮습니다.
+ㅤ
+사진 한 장에 몇 잔째인지, 목 건조할 때 챙겨 드시는 습관 한두 줄 덧붙여 주시면 다른 분들께도 도움이 됩니다.
+ㅤ
+일주일 꾸준히 올려 주시는 분께는 방장이 댓글로 꾸준함 도장 찍어 드립니다.</textarea>
+      </div>
+    </article>
+    <article class="card step" id="step-c1_s2">
+      <div class="step-head">
+        <h3><span class="step-tag">Step 2</span> 첫 인증글 작성</h3>
+        <button type="button" class="done-btn" data-done="c1_s2" aria-pressed="false">올림 체크</button>
+      </div>
+      <div class="img-box">
+        <a class="img-link" href="images/c1_sample_water_day1.png" target="_blank" rel="noopener" aria-label="겨울 아침 따뜻한 물 한 컵 첫 인증 예시 사진 크게 보기"><img src="images/c1_sample_water_day1.png" alt="겨울 아침 따뜻한 물 한 컵 첫 인증 예시 사진" draggable="true" decoding="async" loading="eager"></a>
+        <div class="img-actions">
+          <a class="btn primary full save" href="images/c1_sample_water_day1.png" download="1호_물5잔_첫인증.png" data-save="c1_sample_water_day1.png">사진 저장</a>
+          <div class="img-row">
+            <a class="btn" href="images/c1_sample_water_day1.png" target="_blank" rel="noopener">새 창 보기</a>
+            <button type="button" class="btn" data-copyurl="images/c1_sample_water_day1.png">이미지 주소 복사</button>
+          </div>
+          <div class="img-hint">사진을 길게 눌러 저장해도 돼요 · 파일 이름 1호_물5잔_첫인증.png</div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">게시판</span>
+          <button type="button" class="btn copy-btn" data-copy="fld-c1_s2-board" data-label="게시판">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c1_s2-board" aria-label="게시판" readonly rows="1" spellcheck="false">생활 썰·고민</textarea>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">제목</span>
+          <button type="button" class="btn copy-btn primary" data-copy="fld-c1_s2-title" data-label="제목">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c1_s2-title" aria-label="제목" readonly rows="2" spellcheck="false">겨울 아침 따뜻한 물 한 잔으로 하루 시작했습니다</textarea>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">본문</span>
+          <button type="button" class="btn copy-btn primary" data-copy="fld-c1_s2-body" data-label="본문">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c1_s2-body" aria-label="본문" readonly rows="12" spellcheck="false">오늘부터 얼굴이나 집 안 나올 걱정 없이 물컵만 찍어 올리는 물 마시기 챌린지를 시작합니다.
+ㅤ
+겨울에는 난방 틀어 놓은 실내가 건조해서 아침에 일어나자마자 미온수 한 컵부터 마시게 됩니다.
+ㅤ
+차가운 물보다 따뜻하게 데워 천천히 마시니까 속도 편하고 목도 훨씬 덜 칼칼합니다.
+ㅤ
+오늘은 커피 마시기 전에 물 다섯 잔 채우는 걸 목표로 보온병도 옆에 두고 시작합니다.
+ㅤ
+평소 챙겨 드시는 차나 물 마시기 편한 시간대 한 줄씩 편하게 남겨 주시면 됩니다.</textarea>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-c2" role="tabpanel" aria-label="2호 · 걷기" hidden>
+    <div class="cafe-head">
+      <p class="cafe-name">2호 4070 건강한 인생 수다방</p>
+      <h2 class="cafe-title">만보기 숫자만 5천 보 동호회</h2>
+    </div>
+    <div class="steps">
+    <article class="card step" id="step-c2_s1">
+      <div class="step-head">
+        <h3><span class="step-tag">Step 1</span> 챌린지 개설</h3>
+        <button type="button" class="done-btn" data-done="c2_s1" aria-pressed="false">올림 체크</button>
+      </div>
+      <div class="img-box">
+        <a class="img-link" href="images/c2_cover_5000steps.jpg" target="_blank" rel="noopener" aria-label="만보기 숫자만 5천 보 동호회 표지 사진 크게 보기"><img src="images/c2_cover_5000steps.jpg" alt="만보기 숫자만 5천 보 동호회 표지 사진" draggable="true" decoding="async" loading="eager"></a>
+        <div class="img-actions">
+          <a class="btn primary full save" href="images/c2_cover_5000steps.jpg" download="2호_만보기5천보_표지.jpg" data-save="c2_cover_5000steps.jpg">사진 저장</a>
+          <div class="img-row">
+            <a class="btn" href="images/c2_cover_5000steps.jpg" target="_blank" rel="noopener">새 창 보기</a>
+            <button type="button" class="btn" data-copyurl="images/c2_cover_5000steps.jpg">이미지 주소 복사</button>
+          </div>
+          <div class="img-hint">사진을 길게 눌러 저장해도 돼요 · 파일 이름 2호_만보기5천보_표지.jpg</div>
+        </div>
+      </div>
+      <div class="board-chip"><span class="field-label">추천 게시판</span><span class="chip">운동·골프·파크골프·등산·용품</span></div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">제목</span>
+          <button type="button" class="btn copy-btn primary" data-copy="fld-c2_s1-title" data-label="제목">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c2_s1-title" aria-label="제목" readonly rows="1" spellcheck="false">만보기 숫자만 5천 보 동호회</textarea>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">소개글</span>
+          <button type="button" class="btn copy-btn primary" data-copy="fld-c2_s1-body" data-label="소개글">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c2_s1-body" aria-label="소개글" readonly rows="12" spellcheck="false">얼굴이나 동네 사진 올리기 부담스러우신 분들을 위해 걸음 수 숫자만 올리는 걷기방입니다.
+ㅤ
+삼성헬스든 토스든 쓰시는 앱의 오늘 걸음 수 화면만 캡처해서 남겨 주세요.
+ㅤ
+목표는 5천 보로 잡았지만 컨디션 안 좋은 날은 천 보도 좋고 이천 보도 좋습니다.
+ㅤ
+걸으면서 느낀 무릎·허리 풀기 요령이나 오늘 옷차림 한두 줄 같이 적어 주시면 서로 참고가 됩니다.
+ㅤ
+매주 월요일에는 올라온 걸음 수를 다 더해 우리 방 주간 합산 기록도 올려 보겠습니다.</textarea>
+      </div>
+    </article>
+    <article class="card step" id="step-c2_s2">
+      <div class="step-head">
+        <h3><span class="step-tag">Step 2</span> 첫 인증글 작성</h3>
+        <button type="button" class="done-btn" data-done="c2_s2" aria-pressed="false">올림 체크</button>
+      </div>
+      <div class="img-box">
+        <a class="img-link" href="images/c2_sample_day1.png" target="_blank" rel="noopener" aria-label="만보기 걸음 수 화면 첫 인증 예시 이미지 크게 보기"><img src="images/c2_sample_day1.png" alt="만보기 걸음 수 화면 첫 인증 예시 이미지" draggable="true" decoding="async" loading="eager"></a>
+        <div class="img-actions">
+          <a class="btn primary full save" href="images/c2_sample_day1.png" download="2호_만보기5천보_첫인증예시.png" data-save="c2_sample_day1.png">사진 저장</a>
+          <div class="img-row">
+            <a class="btn" href="images/c2_sample_day1.png" target="_blank" rel="noopener">새 창 보기</a>
+            <button type="button" class="btn" data-copyurl="images/c2_sample_day1.png">이미지 주소 복사</button>
+          </div>
+          <div class="img-hint">사진을 길게 눌러 저장해도 돼요 · 파일 이름 2호_만보기5천보_첫인증예시.png</div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">게시판</span>
+          <button type="button" class="btn copy-btn" data-copy="fld-c2_s2-board" data-label="게시판">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c2_s2-board" aria-label="게시판" readonly rows="1" spellcheck="false">운동·골프·파크골프·등산·용품</textarea>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">제목</span>
+          <button type="button" class="btn copy-btn primary" data-copy="fld-c2_s2-title" data-label="제목">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c2_s2-title" aria-label="제목" readonly rows="2" spellcheck="false">오늘부터 만보기 숫자만 올리는 걷기방 시작합니다</textarea>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="field-label">본문</span>
+          <button type="button" class="btn copy-btn primary" data-copy="fld-c2_s2-body" data-label="본문">복사</button>
+        </div>
+        <textarea class="copy-ta" id="fld-c2_s2-body" aria-label="본문" readonly rows="12" spellcheck="false">사진 찍어 올리기 번거로우신 분도 편하게 들르실 수 있도록 숫자 캡처 걷기방을 열었습니다.
+ㅤ
+위 화면은 예시이고, 실제로는 쓰시는 앱의 걸음 수 화면만 캡처해 올리시면 됩니다.
+ㅤ
+이름이나 지도나 동네가 보이면 그 부분만 살짝 잘라서 올려 주셔도 충분합니다.
+ㅤ
+겨울철에는 나가기 전에 발목과 무릎을 가볍게 돌려 주고 걸으면 한결 부담이 덜합니다.
+ㅤ
+오늘 몇 걸음 걸으셨는지, 파크골프나 산책 다녀오신 이야기 편하게 남겨 주시면 됩니다.</textarea>
+      </div>
+    </article>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var TABS = ['c1', 'c2'];
+  var DONE_IDS = ['c1_s1', 'c1_s2', 'c2_s1', 'c2_s2'];
+  var LS_TAB = 'ch1229_tab';
+  var LS_DONE = 'ch1229_done_';
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function tabFromUrl() {
+    var k = '';
+    if (location.hash.length > 1) {
+      try { k = decodeURIComponent(location.hash.slice(1)); } catch (e) { k = location.hash.slice(1); }
+    }
+    if (!k) {
+      try { k = new URLSearchParams(location.search).get('tab') || ''; } catch (e) { k = ''; }
+    }
+    k = String(k).toLowerCase();
+    return TABS.indexOf(k) >= 0 ? k : '';
+  }
+
+  var curTab = tabFromUrl() || lsGet(LS_TAB) || 'c1';
+  if (TABS.indexOf(curTab) < 0) curTab = 'c1';
+
+  function autoH(ta) {
+    ta.style.height = 'auto';
+    ta.style.height = (ta.scrollHeight + 4) + 'px';
+  }
+  function autoHAll() {
+    document.querySelectorAll('textarea.copy-ta').forEach(function (ta) { autoH(ta); });
+  }
+  function isDone(id) { return lsGet(LS_DONE + id) === '1'; }
+  function setDone(id, v) { if (v) lsSet(LS_DONE + id, '1'); else lsDel(LS_DONE + id); }
+  function updateProgress() {
+    var n = 0;
+    DONE_IDS.forEach(function (id) { if (isDone(id)) n++; });
+    var dc = document.getElementById('doneCnt');
+    if (dc) dc.textContent = String(n);
+  }
+  function syncDone(btn) {
+    var id = btn.getAttribute('data-done');
+    var d = isDone(id);
+    btn.classList.toggle('on', d);
+    btn.setAttribute('aria-pressed', d ? 'true' : 'false');
+    btn.textContent = d ? '✓ 올림' : '올림 체크';
+  }
+  function activate(k, doScroll) {
+    if (TABS.indexOf(k) < 0) k = 'c1';
+    curTab = k;
+    document.querySelectorAll('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === k;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + k; });
+    lsSet(LS_TAB, k);
+    if (doScroll) window.scrollTo(0, 0);
+    autoHAll();
+    updateProgress();
+  }
+
+  function copyValue(val, okMsg) {
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = val;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : '복사가 안 되면 글을 길게 눌러 직접 복사해 주세요');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(function () { toast(okMsg); }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+  function copyField(btn) {
+    var id = btn.getAttribute('data-copy');
+    var ta = document.getElementById(id);
+    if (!ta) return;
+    var label = btn.getAttribute('data-label') || '내용';
+    ta.focus();
+    try { ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    copyValue(ta.value, label + ' 복사됨 · 당근에 붙여넣기');
+  }
+
+  document.querySelectorAll('a[data-save]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      toast('사진 저장 중 · 다운로드 폴더를 확인해 주세요');
+    });
+  });
+  document.querySelectorAll('button[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () { copyField(btn); });
+  });
+  document.querySelectorAll('button[data-copyurl]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = new URL(btn.getAttribute('data-copyurl'), location.href).href;
+      copyValue(url, '이미지 주소 복사됨');
+    });
+  });
+  document.querySelectorAll('.done-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-done');
+      var now = !isDone(id);
+      setDone(id, now);
+      syncDone(btn);
+      updateProgress();
+      toast(now ? '올림 체크했어요' : '올림 체크를 풀었어요');
+    });
+  });
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var k = t.getAttribute('data-tab');
+      if (k === curTab) return;
+      try { history.replaceState(null, '', '#' + k); } catch (e) { location.hash = k; }
+      activate(k, true);
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    var k = tabFromUrl();
+    if (k && k !== curTab) activate(k, true);
+  });
+  window.addEventListener('load', autoHAll);
+  window.addEventListener('resize', autoHAll);
+
+  document.querySelectorAll('.done-btn').forEach(syncDone);
+  activate(curTab, false);
+})();
+</script>
+</body>
+</html>
