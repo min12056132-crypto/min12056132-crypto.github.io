@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>4070 건강한 인생 수다방 12/30 보드 (그린 에디션 · 시간대별 6탭)</title>
+<style>
+:root {
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --line: #E5E7EB;
+  --text: #111827;
+  --muted: #6B7280;
+  --key: #111827;
+  --on-key: #FFFFFF;
+  --orange: #FF6F0F;
+  --green: #16A34A;
+  --green-bg: #DCFCE7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.48;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.top-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+.badge { font-size: 12px; font-weight: 700; color: var(--orange); background: #FFF1E6; padding: 3px 9px; border-radius: 999px; }
+.progress { font-size: 13px; font-weight: 700; color: var(--muted); }
+.progress strong { color: var(--green); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tab {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab.active { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.chk-hide {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+.wrap { max-width: 980px; margin: 14px auto 60px; padding: 0 16px; }
+.guide {
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #9A3412;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.list { display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.card.done { opacity: 0.55; }
+.card.done .card-body { display: none; }
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+.meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.num { font-size: 12px; font-weight: 800; color: var(--muted); }
+.tag { font-size: 11.5px; font-weight: 700; background: var(--fill); padding: 2px 8px; border-radius: 999px; }
+.brd { font-size: 12px; font-weight: 700; color: var(--orange); }
+.card-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.done-btn {
+  min-width: 78px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid #D1D5DB;
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.card.done .done-btn { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.card-body { margin-top: 14px; display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .card-body { grid-template-columns: 1fr; } }
+.img-col { display: flex; flex-direction: column; gap: 8px; }
+.img-box { background: var(--fill); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.img-box img { display: block; width: 100%; height: auto; cursor: grab; }
+.img-actions { display: flex; gap: 6px; padding: 8px; background: var(--fill); }
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.btn.full { flex: 1; }
+.img-hint { font-size: 11.5px; color: var(--muted); text-align: center; }
+.fields { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.field {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.field-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+.field ta, textarea.copy-ta {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.52;
+  resize: vertical;
+  outline: none;
+  padding: 0;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--key);
+  color: #FFFFFF;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s, transform .15s;
+  z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.empty { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 15px; }
+
+.btn.link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.img-box img { -webkit-user-drag: element; }
+.note { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 2px; }
+
+.tag.kind.k-info { background: #DCFCE7; color: #166534; }
+.tag.kind.k-hook { background: #FFE4E6; color: #BE123C; }
+.tag.kind.k-quote { background: #FEF3C7; color: #92400E; }
+.tag.kind.k-romance { background: #FCE7F3; color: #9D174D; }
+.tag.kind.k-trip { background: #CCFBF1; color: #0F766E; }
+
+:root { --bg:#F8F3E8; --card:#FFFDF7; --fill:#F3EFE2; --line:#E3DAC6; --text:#26302A; --muted:#67756B; --key:#15803D; --on-key:#FFFFFF; --orange:#15803D; --green:#15803D; --green-bg:#DCFCE7; }
+body { background: var(--bg); }
+.top { background: rgba(248,243,232,0.96); }
+h1, .card-title { font-family: "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", serif; }
+.badge { color:#166534; background:#DCFCE7; }
+.guide { background:#F0FDF4; border-color:#BBF7D0; color:#14532D; }
+.brd { color:#15803D; }
+.tag.kind.k-share { background:#DCFCE7; color:#166534; }
+.memo { display:inline-block; margin-top:6px; font-size:12.5px; font-weight:700; color:#14532D; background:#DCFCE7; border:1px solid #BBF7D0; border-radius:8px; padding:4px 9px; }
+.note-line { margin-top:4px; font-size:12px; color:#67756B; }
+
+.sched { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+.sched-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.sched-chip { font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--fill); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; white-space: nowrap; }
+.sched-chip b { color: var(--key); font-weight: 800; margin-right: 4px; }
+.sched-chip em { font-style: normal; font-weight: 800; color: var(--text); margin-left: 4px; }
+.sched-note { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--key); }
+.time-badge { display: inline-block; font-size: 15px; font-weight: 800; color: var(--on-key); background: var(--key); border-radius: 8px; padding: 2px 9px; letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h1>4070 건강한 인생 수다방 12/30 보드 (그린 에디션 · 시간대별 6탭)</h1>
+        <span class="badge">그린 에디션 · 12/30 18편 · 09·11·13·15·18·20시대 6탭</span>
+      </div>
+      <div class="progress">이 탭 올림 <strong id="doneCnt">0</strong> / <span id="totCnt">0</span></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="t09">09시대 · 3편</button>
+      <button class="tab" data-tab="t11">11시대 · 3편</button>
+      <button class="tab" data-tab="t13">13시대 · 3편</button>
+      <button class="tab" data-tab="t15">15시대 · 3편</button>
+      <button class="tab" data-tab="t18">18시대 · 3편</button>
+      <button class="tab" data-tab="t20">20시대 · 3편</button>
+      <label class="chk-hide"><input type="checkbox" id="hideDone"> 올린 글 숨기기</label>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sched" id="sched">
+    <div class="sched-chips"><span class="sched-chip"><b>09시대</b>09:46~10:17<em>3편</em></span><span class="sched-chip"><b>11시대</b>11:18~11:56<em>3편</em></span><span class="sched-chip"><b>13시대</b>13:10~13:49<em>3편</em></span><span class="sched-chip"><b>15시대</b>15:07~15:38<em>3편</em></span><span class="sched-chip"><b>18시대</b>18:20~18:55<em>3편</em></span><span class="sched-chip"><b>20시대</b>19:59~20:26<em>3편</em></span></div>
+    <div class="sched-note">한 탭에 12~20분 간격! 연타 금지</div>
+  </div>
+  <div class="guide">
+    <b>크롬에서 바로 쓰세요!</b> 각 사진 아래 <b>사진 복사</b> 눌러 당근 글쓰기 창에서 <b>Ctrl+V</b> 하시면 바로 붙어요. <b>저장</b> 을 누르면 다운로드 폴더에 들어가고, 사진 위 <b>우클릭 → 이미지 복사</b> / 사진을 당근 탭으로 <b>드래그</b> 해도 됩니다.
+    <div style="margin-top:6px;"><b>모바일 1문장 줄바꿈 · 빈 줄 유지(ㅤ) · 한 탭에 12~20분 간격! 연타 금지 · 정시 회피 · 다른 카페와 같은 분 금지</b></div>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast">복사됐어요</div>
+
+
+<script>
+
+const DATA = {"t09":[{"key":"c2_1229_19","num":"H-019","kind":"info","tag":"검진","board":"병원·검진·진료 후기","title":"1월부터 동네 의원 초진 진찰료 21,210원, 65세 이상 부담은 4,200원","body":"새해에 동네 의원에서 처음 진료를 받으면 내는 진찰료가 오릅니다.\nㅤ\n보건복지부는 12월 4일 고시로 의원급 초진 진찰료를 18,840원에서 21,210원으로 정했습니다.\nㅤ\n2,370원 오른 금액입니다.\nㅤ\n재진 진찰료도 13,370원에서 14,030원으로 660원 오릅니다.\nㅤ\n환자가 내는 돈은 나이에 따라 갈립니다.\nㅤ\n65세 미만은 진찰료의 30%를 내서 5,600원에서 6,300원으로 700원 늘어납니다.\nㅤ\n그런데 65세 이상은 진찰료 총액이 2만 원을 넘으면서 노인외래정액제 구간이 10%에서 20%로 올라갑니다.\nㅤ\n그래서 초진 진찰만 받았을 때 본인부담이 1,800원에서 4,200원으로 2,400원 늘어납니다.\nㅤ\n검사나 처치가 붙으면 총액이 달라지니 실제 영수증 금액은 다를 수 있습니다.\nㅤ\n다른 의료기관도 올랐습니다.\nㅤ\n병원급은 초진이 17,500원에서 18,040원, 재진이 12,680원에서 13,080원이 됩니다.\nㅤ\n치과의원 초진은 16,840원에서 17,590원입니다.\nㅤ\n이번 인상은 건강보험 진찰료 기준이지, 비급여 진료비나 검사비가 오른다는 뜻은 아닙니다.\nㅤ\n내년 3월 1일부터는 인구감소지역 86개 시·군·구의 의원과 병원에 진찰료 5% 가산이 붙습니다.\nㅤ\n다만 이 가산은 환자 부담 없이 공단이 부담한다고 하니 보험료 걱정은 안 하셔도 됩니다.\nㅤ\n처음 가는 병원이라면 증상을 미리 적어 가시면 진료 시간을 알차게 쓸 수 있습니다.\nㅤ\n병원 이용에 도움이 되는 소식은 이 방 병원·검진 게시판에 계속 올리고 있습니다.\nㅤ\n수가와 본인부담금에 대한 자세한 내용은 건강보험심사평가원이나 공단 1577-1000에서 확인하실 수 있습니다.\nㅤ\n(출처: 보건복지부 고시 제2026-252호(2026.12.4), 보건복지부 고시 제2026-217호(2027년 의원 환산지수 96.5원), 국민건강보험법 시행규칙 별표 3 · 기준일 2026.12.29)","comment":"65세 이상은 초진 때 내는 돈이 4,200원까지 껑충 올라서 놀랄 수 있겠어요.\nㅤ\n병원 갈 때 영수증을 한 번 더 보게 될 것 같네요.","images":[{"name":"H-019_정보_초진진찰료_21210원.jpg","src":"images/H-019_정보_초진진찰료_21210원.jpg"}],"c_line1":"동네 의원 초진 진찰료","c_line2":"65세 이상 4,200원, 1월부터","c_foot":"건강보험심사평가원 · 2026.12.29","time":"09:46","memo":"권장 시각 09:46 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_16","num":"H-016","kind":"info","tag":"파크골프","board":"운동·골프·파크골프·등산·용품","title":"2027년 파크골프장 유료화·예약제, 우리 구장 바뀌었는지 보는 네 가지","body":"파크골프를 즐겨 다니시는 분들은 내년에 구장 요금을 한 번 확인해 보셔야 합니다.\nㅤ\n일부 지자체가 공공 파크골프장을 유료로 바꾸거나 1월 1일부터 요금을 새로 정합니다.\nㅤ\n전국 구장이 한꺼번에 바뀌는 것은 아니고, 시·군 조례에 따라 다릅니다.\nㅤ\n경기 여주시는 1월 1일부터 시민 3,000원, 관외는 20,000원으로 받습니다.\nㅤ\n70세 이상 시민은 2,000원, 관외 70세 이상은 16,000원으로 할인됩니다.\nㅤ\n감면 기준 연령이 기존 65세에서 70세로 올라갔으니, 65~69세는 새 요금이 될 수 있습니다.\nㅤ\n여주는 하루 이용 시간도 6시간으로 묶었습니다.\nㅤ\n여주 구장 문의는 오학 031) 880-4027, 점동 031) 880-9835, 대신 031) 880-9838입니다.\nㅤ\n서울 영등포구는 무료 구장을 1월 1일부터 유료로 바꾸고 구민 3,000원, 타 지역 5,000원을 받습니다.\nㅤ\n1회 이용은 2시간 30분이고, 선착순 예약이 추첨제로 바뀌었습니다.\nㅤ\n전북 부안군은 군민 3,000원, 관외 7,000원인데 65세 이상 군민은 1,500원으로 절반입니다.\nㅤ\n다만 부안은 겨울 휴장에 들어가서 1월에는 일부 구장만 열고, 유료 운영은 5월부터 다시 시작합니다.\nㅤ\n전북 완주군도 1월부터 구장 아홉 곳을 직영으로 돌리고, 7월부터 사용료를 받을 계획입니다.\nㅤ\n대한파크골프협회는 내년부터 표준교재 개정판을 쓴다고 하니, 지도자나 심판을 준비하시는 분은 구매 시기를 확인하세요.\nㅤ\n내 구장이 바뀌었는지 보는 방법은 네 가지입니다.\nㅤ\n첫째, 시·군 파크골프장 관리 조례의 별표에서 사용료를 봅니다.\nㅤ\n둘째, 구장 공지사항에서 겨울 휴장과 새 운영 시간을 확인합니다.\nㅤ\n셋째, 감면 기준 연령과 증빙서류를 챙깁니다.\nㅤ\n넷째, 관외 요금과 예약 방식이 바뀌었는지 봅니다.\nㅤ\n동네 구장 소식이 들리면 이 방 운동·파크골프 게시판에 올려 드리겠습니다.\nㅤ\n요금과 운영 기준은 12월 말부터 1월 초 사이에 가장 자주 바뀌니 출발 전에 한 번 더 확인하시는 게 좋습니다.\nㅤ\n(출처: 여주·영등포·부안 파크골프장 요금 안내(2026.12), 완주군 직영 전환 보도(2026.12.24), 대한파크골프협회 공지(2026.7.24) · 기준일 2026.12.29)","comment":"여주처럼 65세에서 70세로 감면 연령이 오르는 곳도 있으니 내 구장 조례 별표를 보세요.\nㅤ\n요금과 휴장은 연말연시에 안내가 자주 달라지니 나가기 전에 구장 공지를 한 번 더 보세요.","images":[{"name":"H-016_정보_파크골프장유료화_조례별표.jpg","src":"images/H-016_정보_파크골프장유료화_조례별표.jpg"}],"c_line1":"2027년 파크골프장 유료화","c_line2":"내 구장 확인할 네 가지","c_foot":"각 구장 공지 · 대한파크골프협회 2026.12","time":"09:59","memo":"권장 시각 09:59 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_20","num":"H-020","kind":"hook","tag":"썰·사연","board":"4070 썰·사연","title":"부모 부양가족 공제, 큰아들 집만 올렸다더니 둘째가 따지고 들었습니다","body":"지난 주말 친척 모임에서 나온 이야기인데, 다들 한 번씩 겪어 봤는지 조용해졌습니다.\nㅤ\n형제 셋인데 부모님을 부양가족으로 올린 건 큰아들 한 집뿐이었다고 합니다.\nㅤ\n연말정산 때가 되면 큰아들 집은 부모님 몫으로 공제를 받아 왔습니다.\nㅤ\n그런데 정작 병원비와 약값, 명절 준비는 셋이 나눠 냈다고 합니다.\nㅤ\n둘째가 '공제는 한 집만 받고 부모님 병원비는 왜 똑같이 내느냐'고 말을 꺼냈습니다.\nㅤ\n큰아들은 '내가 부모님과 주민등록상 같이 살지 않느냐'며 공제는 원래 자기 몫이라고 했습니다.\nㅤ\n그 말이 틀린 말은 아니지만, 듣는 쪽에서는 서운함이 컸다고 합니다.\nㅤ\n부모님도 이 이야기를 들으시고 '그럼 그 공제 받은 걸로 병원비를 내라'고 하셨다고 합니다.\nㅤ\n그날 한 집만 받은 공제액이 얼마인지 서로 따져 보다가 얼굴을 붉혔습니다.\nㅤ\n세법상 부양가족 공제는 한 사람에게만 돌아가니까, 받는 사람이 병원비나 모시는 데 조금 더 내는 게 저는 맞다고 봅니다.\nㅤ\n가족일수록 돈 이야기는 말로 해 두는 게 나중에 서운하지 않습니다.\nㅤ\n집집마다 이런 일 있으신지 얘기 나눠 주시면 좋겠습니다.","comment":"부양가족 공제는 한 집만 받게 돼 있으니, 받는 쪽이 더 내는 게 마음 편하겠어요.\nㅤ\n돈 얘기를 미리 해 두는 게 명절에 얼굴 붉히는 일보다 낫더라고요.","images":[{"name":"H-020_썰_부양가족공제_큰아들집만.jpg","src":"images/H-020_썰_부양가족공제_큰아들집만.jpg"}],"c_line1":"부모 부양가족 공제","c_line2":"큰아들 집만 올렸다더라고요","c_foot":"4070 건강한 인생 수다방 · 4070 썰·사연","time":"10:17","memo":"권장 시각 10:17 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""}],"t11":[{"key":"c2_1229_23","num":"H-023","kind":"info","tag":"일자리","board":"시니어 일자리·소일거리","title":"중장년 경력지원제 예산 두 배, 50세에서 65세 일경험 4주 150만 원","body":"퇴직한 50대가 새 분야에서 일을 경험해 볼 수 있도록 돕는 중장년 경력지원제가 내년에 커집니다.\nㅤ\n고용노동부는 12월 3일 국회에서 확정된 내년 예산에서 이 사업에 166억 원을 잡았습니다.\nㅤ\n올해 84억 원보다 두 배 가까이 늘었고, 국회 심의에서 96억 원이 더해진 것입니다.\nㅤ\n대상은 50세에서 65세까지 미취업자 가운데 자격증을 땄거나 직업훈련을 이수해 일경험이 필요한 분입니다.\nㅤ\n전기·소방·시설·산업안전·사회복지처럼 숙련이 필요한 분야에서 한 달에서 석 달 동안 실무를 배웁니다.\nㅤ\n참여수당은 주 27시간 이상 나가면 4주에 최대 150만 원이고, 주 12시간 이상이면 4주에 60만 원입니다.\nㅤ\n참여 기업은 고용보험 가입자가 5명 이상이어야 하고, 기업이 따로 임금을 주면 참여수당 대신 기업이 지원금을 받습니다.\nㅤ\n1년 안에 다녔던 회사에는 참여할 수 없으니, 가까운 중장년내일센터에 참여 기업 명단이 있는지 먼저 물어보시는 게 빠릅니다.\nㅤ\n내년에는 일손부족일자리 동행 인센티브도 100명에서 2,500명으로 늘어납니다.\nㅤ\n50세에서 64세가 제조업이나 운수·창고업으로 옮겨가 6개월과 12개월을 채우면 180만 원씩, 모두 360만 원을 받습니다.\nㅤ\n6개월이나 12개월을 채운 달의 다음 달부터 3개월 안에 신청해야 하니 기한을 꼭 달력에 적어 두세요.\nㅤ\n40세가 넘으면 중장년내일센터에서 생애경력설계와 재취업 상담을 무료로 받을 수 있습니다.\nㅤ\n또 내년 7월 1일부터는 종업원 500명 이상 사업장도 50세 이상 이직예정자에게 재취업지원서비스를 제공해야 합니다.\nㅤ\n일자리 지원제도 소식은 이 방 시니어 일자리 게시판에 바로 올려 드리겠습니다.\nㅤ\n신청은 희망 지역 중장년내일센터나 고용24에서 하고, 상담은 고용노동부 1350에서 받으실 수 있습니다.\nㅤ\n(출처: 고용노동부 2027년 예산 확정 보도참고자료(2026.12.3), 고령자고용법 시행령 개정(대통령령 제36815호, 2026.11.10 공포), 고용24 중장년 경력지원제 안내 · 기준일 2026.12.29)","comment":"50세에서 65세까지 참여할 수 있고, 일경험 4주에 최대 150만 원을 받아요.\nㅤ\n희망 지역 중장년내일센터에 전화해 참여 기업이 있는지 먼저 확인해 보세요.","images":[{"name":"H-023_정보_중장년경력지원제_일경험150만원.jpg","src":"images/H-023_정보_중장년경력지원제_일경험150만원.jpg"}],"c_line1":"중장년 경력지원제 예산 2배","c_line2":"일경험 4주에 150만 원","c_foot":"고용노동부 1350 · 2026.12.29","time":"11:18","memo":"권장 시각 11:18 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_22","num":"H-022","kind":"trip","tag":"여행·맛집","board":"시니어 추천 맛집·나들이","title":"남해 편백자연휴양림, 겨울 입장료 무료에 무장애 숲길까지","body":"남해군 삼동면에 있는 국립남해편백자연휴양림은 사시사철 푸른 편백나무 숲으로 알려진 곳입니다.\nㅤ\n당일 입장 시간은 오전 9시부터 오후 6시까지이고, 매주 화요일은 쉽니다.\nㅤ\n입장료는 어른 1,000원이지만 동절기인 12월부터 3월까지는 받지 않습니다.\nㅤ\n만 65세 이상도 신분증을 보여 주시면 일 년 내내 무료입니다.\nㅤ\n숲속에는 계단이나 턱이 없는 목재 데크 무장애 나눔길이 있어 휠체어나 유모차, 보행이 불편하신 어르신도 깊숙이 걸어 들어갈 수 있습니다.\nㅤ\n경사가 완만해 천천히 한 바퀴 도는 데 부담이 없습니다.\nㅤ\n관리사무소에서 신분증을 맡기고 휠체어와 유모차를 무료로 빌릴 수 있으니 수량이 한정된 만큼 일찍 가시는 편이 좋습니다.\nㅤ\n주차는 소형차 3,000원이고, 숙박객은 무료입니다.\nㅤ\n겨울 동안 숲속수련장과 야영데크는 12월 1일부터 내년 3월 31일까지 닫으니 숙박이나 캠핑 계획은 미리 확인하세요.\nㅤ\n편백 향이 가장 진한 오전 10시부터 낮 12시 사이에 걷는 것을 추천합니다.\nㅤ\n숙박을 하실 분 중 만 65세 이상은 인터넷 예약이 어려우면 실버전용 우선예약 1800-9448로 전화해도 됩니다.\nㅤ\n전화는 평일 오전 9시부터 오후 6시까지 받고, 낮 12시부터 1시까지는 쉽니다.\nㅤ\n문의는 국립남해편백자연휴양림 055) 867-7881입니다.\nㅤ\n(출처: 산림청 국립남해편백자연휴양림 누리집 할인정책·동절기 폐쇄 안내(2026.11.2), 한국관광공사 무장애 여행 정보 · 기준일 2026.12.29)","comment":"동절기에는 입장료를 받지 않고, 65세 이상은 일 년 내내 무료예요.\nㅤ\n매주 화요일은 쉬는 날이니 날짜를 확인하고 가세요.","images":[{"name":"H-022_여행_남해편백자연휴양림_겨울무료무장애숲길.jpg","src":"images/H-022_여행_남해편백자연휴양림_겨울무료무장애숲길.jpg"}],"c_line1":"남해 편백자연휴양림","c_line2":"겨울 입장료 무료·무장애 숲길","c_foot":"055) 867-7881 · 실버예약 1800-9448","time":"11:37","memo":"권장 시각 11:37 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_17","num":"H-017","kind":"quote","tag":"좋은 글","board":"4070 썰·사연","title":"아내가 남긴 메모 한 장, 냉장고 문에 십 년째 붙어 있습니다","body":"밤에 읽다가 마음이 한결 놓여서 적어 봅니다.\nㅤ\n한 아저씨가 아내를 먼저 보내고 일 년이 지나서야 냉장고 문에 붙은 메모를 떼지 못하고 있습니다.\nㅤ\n메모에는 '오늘 저녁은 냉장고에 생선, 꼭 데워 드세요'라는 한 줄이 적혀 있었습니다.\nㅤ\n아저씨는 그 메모를 볼 때마다 아내가 어디 다녀온 게 아니라, 바로 옆에 앉아 있는 것 같다고 했습니다.\nㅤ\n사람이 떠나도 하루하루 챙겨 주던 말은 집 안 어딘가에 그대로 남아 있습니다.\nㅤ\n우리는 큰 사랑을 오래 기억할 줄 알지만, 사실은 그런 작은 문장들이 오래 남습니다.\nㅤ\n식기 전에 먹어라, 약 챙겨 먹어라, 문단속 잘해라 같은 사소한 문장입니다.\nㅤ\n그 문장을 받아 적은 사람은 그 자리에서 평생을 버틸 힘을 얻습니다.\nㅤ\n오늘 집 안 어딘가에 누군가가 남긴 이런 문장은 없으신가요.\nㅤ\n있으면 한 번 크게 읽어 보시고, 오늘은 나도 가족에게 한 줄 적어 놓아 보시면 좋겠습니다.\nㅤ\n떠난 뒤에 남는 것은 결국, 그런 한 줄이었습니다.","comment":"냉장고 문에 붙은 한 줄이 십 년이 지나도 그 자리를 지키고 있다는 게 마음에 와닿네요.\nㅤ\n오늘은 저도 집에 짧은 메모 한 장 남겨 봐야겠습니다.","images":[{"name":"H-017_좋은글_냉장고메모한장_십년.jpg","src":"images/H-017_좋은글_냉장고메모한장_십년.jpg"}],"c_line1":"냉장고 문에 붙은 메모 한 장","c_line2":"십 년이 지나도 그 자리에","c_foot":"4070 건강한 인생 수다방 · 4070 썰·사연","time":"11:56","memo":"권장 시각 11:56 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""}],"t13":[{"key":"c2_1229_10","num":"H-010","kind":"info","tag":"건강정보","board":"오늘의 건강·생활정보","title":"고혈압·당뇨병 관리, 내년 7월 통합관리센터 20곳 늘어 전 연령으로","body":"고혈압이나 당뇨병으로 동네 보건소에서 등록해 관리받아 보신 분들이 있습니다.\nㅤ\n지금은 전국 19개 시·군·구에서 고혈압·당뇨병 등록교육센터를 운영하고 있습니다.\nㅤ\n이 사업이 내년부터 만성질환 통합관리센터로 차츰 바뀝니다.\nㅤ\n질병관리청은 내년 상반기에 공모를 열어 20개 지역을 새로 뽑고, 7월부터 운영한다고 밝혔습니다.\nㅤ\n그러면 기존 19곳을 합쳐 내년에는 39곳이 됩니다.\nㅤ\n기존 19곳은 내년 한 해 동안 전환 준비 기간을 거쳐 2028년에 통합관리센터로 완전히 옮겨갑니다.\nㅤ\n그동안은 이름도 교육·상담 같은 기능도 그대로 유지합니다.\nㅤ\n달라지는 부분은 대상과 질환입니다.\nㅤ\n지금은 30세 이상을 대상으로 하지만, 앞으로는 전체 연령으로 넓어집니다.\nㅤ\n관리하는 질환도 고혈압과 당뇨병에서 이상지질혈증까지로 늘어납니다.\nㅤ\n기존 센터에 등록해 의료비 지원을 받던 분들은 지원 방식이 건강생활실천지원금으로 바꿉니다.\nㅤ\n걷기나 교육·상담을 실천하면 연간 최대 8만 원 상당의 포인트를 받는 방식입니다.\nㅤ\n이미 등록해 둔 분들은 따로 신청하지 않아도 지자체와 센터의 안내를 받으면 됩니다.\nㅤ\n우리 동네가 기존 19곳에 들어가는지는 관할 보건소에 물어보시면 됩니다.\nㅤ\n경남에서는 사천시가 기존 참여 지역입니다.\nㅤ\n보건소 건강 프로그램 소식도 생기면 이 방에 바로 올려 드리겠습니다.\nㅤ\n자세한 일정과 대상은 질병관리청 콜센터 1339나 보건소에서 확인하시기 바랍니다.\nㅤ\n(출처: 질병관리청 보도자료(2026.11.5), 고혈압·당뇨병 등록관리사업 개편 추진위원회 제1차 회의(2026.12.15) · 기준일 2026.12.29)","comment":"내년 7월부터 통합관리센터가 20곳 늘어나는 거라, 우리 동네가 기존 19곳인지는 보건소에 물어보면 돼요.\nㅤ\n이미 등록해 두신 분들은 의료비 지원 대신 실천 포인트를 받는 방식으로 바뀌니 미리 알아 두세요.","images":[{"name":"H-010_정보_만성질환통합관리센터_7월20곳.jpg","src":"images/H-010_정보_만성질환통합관리센터_7월20곳.jpg"}],"c_line1":"고혈압·당뇨병 관리","c_line2":"통합관리센터 20곳 늘어요","c_foot":"질병관리청 1339 · 2026.12.29","time":"13:10","memo":"권장 시각 13:10 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_27","num":"H-027","kind":"share","tag":"자랑","board":"4070 썰·사연","title":"산책 친구 강아지, 무릎 위 고양이 한 줄 자랑해 주세요","body":"이 방에도 반려동물과 함께 사시는 분들이 적지 않다고 해서 글을 올려 봅니다.\nㅤ\n아침저녁 산책 때 만나는 강아지, 퇴근길에 무릎에 오르는 고양이 자랑 많이 해 주세요.\nㅤ\n댓글이 아니라 새 글로 사진 한 장 크게 올려 주시면 더 좋습니다.\nㅤ\n회원님이 처음 쓰는 새 글은 10점, 새 글은 4점이 붙습니다.\nㅤ\n새 글로 자랑해 주신 분께는 제가 하트를 꼭 누르고 첫 댓글도 달아 드리겠습니다.\nㅤ\n이름과 나이, 귀여운 버릇 한 가지를 한 줄 덧붙여 주시면 더 좋습니다.\nㅤ\n사람 얼굴이나 집 주소처럼 알려 주기 싫은 부분은 꼭 빼고 올려 주세요.\nㅤ\n저는 아침에 만나는 말티즈 한 마리가 요즘 제 웃음담당입니다.\nㅤ\n오늘 저녁에 우리 집 반려동물 사진부터 새 글로 올려 보겠습니다.\nㅤ\n여러분 집 아이들 사진도 새 글로 크게 자랑해 주세요.\nㅤ\n(출처: 4070 건강한 인생 수다방 반려동물 자랑 참여글 · 2026.12.30)","comment":"저는 아침 산책 때 만나는 콩이 이야기부터 꺼내 봅니다.\nㅤ\n산책 다녀온 뒤 발 씻기기를 제일 싫어한다고 하니 그것만 빼고 자랑해 봅니다.\nㅤ\n새 글로 사진 한 장 크게 올려 주신 분께는 하트와 첫 댓글 꼭 남기겠습니다.","images":[{"name":"H-027_자랑_산책친구강아지_무릎위고양이.jpg","src":"images/H-027_자랑_산책친구강아지_무릎위고양이.jpg"}],"c_line1":"산책 친구 강아지","c_line2":"무릎 위 고양이 자랑해요","c_foot":"새 글에 사진 한 장 크게 자랑해 주세요","time":"13:28","memo":"권장 시각 13:28 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":"반려동물 자랑 · 새 글(4점)·회원 첫 글(10점) 사진 크게 · 방장 하트·첫 댓글 약속"},{"key":"c2_1229_26","num":"H-026","kind":"hook","tag":"대나무숲","board":"속풀이 대나무숲","title":"아들 차 긁고 왔는데 수리비 80만 원, 누가 낼지로 가족이 틀어졌습니다","body":"동네 당근에 올라온 글인데 읽고 한참 서 있었습니다.\nㅤ\n아버지 명의 차를 아들이 주말에 빌려 타고 가다가 주차장 기둥을 긁었습니다.\nㅤ\n수리비 견적이 80만 원 나왔다고 합니다.\nㅤ\n아들은 처음에는 '제가 다 낼게요' 했습니다.\nㅤ\n그런데 며느리가 조용히 말을 꺼냈습니다.\nㅤ\n'아버지 차는 그동안 사고가 한 번도 없어서 보험료가 싸다, 아들이 사고 처리하면 다음 해 보험료가 몇 해 오른다'는 거였습니다.\nㅤ\n그러면 차라리 아버지 보험으로 처리하고, 오르는 보험료는 나중에 계산하자고 했답니다.\nㅤ\n아버지는 '그 돈이 아까운 게 아니라, 네가 낸다더니 말이 바뀌는 게 서운하다'고 하셨다고 합니다.\nㅤ\n아들은 아내와 아버지 사이에서 애꿎은 전화만 오래 들고 있었다고 합니다.\nㅤ\n결국 수리비는 아들이 냈지만, 그 뒤로 주말에 차를 빌려 간다는 말을 아버지가 먼저 꺼내지 않으셨습니다.\nㅤ\n돈 80만 원보다, '내가 낼게요'라는 말이 어떻게 지켜졌는지가 더 오래 남는다고 합니다.\nㅤ\n자식에게 차를 빌려주실 때 이런 계산은 미리 해 두시는 게 좋겠습니다.\nㅤ\n여러분이라면 이 수리비, 어떻게 처리하셨겠습니까.","comment":"사고 처리보다 기댄 말이 바뀐 게 더 서운했던 거네요.\nㅤ\n보험료 할증까지 따지면 그다음부터 차를 빌려주기가 조심스러워집니다.","images":[{"name":"H-026_대나무숲_아들차수리비80만원.jpg","src":"images/H-026_대나무숲_아들차수리비80만원.jpg"}],"c_line1":"아들이 긁고 온 내 차","c_line2":"수리비 80만 원, 누가 내나","c_foot":"4070 건강한 인생 수다방 · 속풀이 대나무숲","time":"13:49","memo":"권장 시각 13:49 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""}],"t15":[{"key":"c2_1229_21","num":"H-021","kind":"info","tag":"보험","board":"보험·연금·실손 수다","title":"아파서 일 못 하면 하루 4만 9,540원, 상병수당 내년 하반기 전국으로","body":"아파서 일주일 넘게 일을 못 하면 소득이 그대로 끊깁니다.\nㅤ\n이때 치료에 집중하도록 생활비를 보태 주는 상병수당이 내년 하반기 전국으로 넓어질 예정입니다.\nㅤ\n정부는 12월 22일 경제정책 방향을 내놓으면서, 8개 지역 시범사업을 건보 재원의 본사업으로 전환하겠다고 밝혔습니다.\nㅤ\n지금은 경기 안양·용인, 대구 달서구, 전북 익산·전주, 충북 충주, 충남 홍성, 강원 원주에서 시범 운영 중입니다.\nㅤ\n대상은 만 15세 이상 65세 미만 취업자이고, 질병이나 부상으로 8일 이상 연속 일을 못 하면 신청할 수 있습니다.\nㅤ\n처음 7일은 기다린 뒤, 그다음 날부터 최대 150일까지 돈을 줍니다.\nㅤ\n금액은 하루 49,540원이고, 3단계 지역 직장가입자는 직전 3개월 평균임금의 60%로 최대 68,100원입니다.\nㅤ\n자영업자도 사업자등록 유지 기간과 매출 요건을 갖추면 받을 수 있습니다.\nㅤ\n다만 자동차보험을 받거나 산재보험 휴업급여를 받는 경우, 기초생활보장 생계급여를 받는 경우에는 빠집니다.\nㅤ\n본사업에서는 자영업자까지 지원을 넓히는 방안이 검토되고 있습니다.\nㅤ\n아직 시범사업은 65세 미만만 해당되고, 65세 이후에도 일하는 분들을 포함할지는 확정되지 않았습니다.\nㅤ\n시행 시기와 대상은 내년 사업 공고가 나와야 확정됩니다.\nㅤ\n소득 보전 제도 소식은 이 방 보험·연금 게시판에 계속 올려 두겠습니다.\nㅤ\n시범 지역에 사시면 관할 국민건강보험공단 지사나 1577-1000에서 신청 방법을 안내받을 수 있습니다.\nㅤ\n(출처: 보건복지부 2027년 경제정책방향 보도자료(2026.12.22), 보건복지부 상병수당 시범사업 안내(2026.3.31 기준) · 기준일 2026.12.29)","comment":"상병수당은 아파서 8일 넘게 일을 못 할 때 신청하는 거라, 7일 대기기간이 있어요.\nㅤ\n내년 하반기 전국 시행이 되면 65세 이상까지 넓어질지 관심이 가요.","images":[{"name":"H-021_정보_상병수당_하반기전국시행.jpg","src":"images/H-021_정보_상병수당_하반기전국시행.jpg"}],"c_line1":"상병수당 내년 하반기 전국","c_line2":"아파서 쉬면 하루 4만 9천 원","c_foot":"보건복지부 129 · 2026.12.29","time":"15:07","memo":"권장 시각 15:07 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_28","num":"H-028","kind":"share","tag":"참여","board":"오늘의 건강·생활정보","title":"오늘 따뜻한 물 한 잔, 몇 잔째 마셨는지 댓글로 도장 찍어요","body":"겨울에는 목이 마르지 않아도 물을 챙겨 마셔야 한다고 하지요.\nㅤ\n그래서 가볍게 도장 찍는 글을 하나 열어 봅니다.\nㅤ\n오늘 따뜻한 물 한 잔, 몇 잔째 마셨는지 댓글로 남겨 주세요.\nㅤ\n숫자 하나만 적으셔도 됩니다.\nㅤ\n저는 아침에 일어나자마자 한 잔, 지금까지 합쳐서 세 잔째입니다.\nㅤ\n따뜻한 물은 수건으로 컵을 감싸 쥐고 마시면 손도 같이 녹아서 좋더라고요.\nㅤ\n아침저녁으로 찬 바람이 부니 자꾸 잊게 되는데, 이 글에 도장 찍으려고 기억하게 됩니다.\nㅤ\n오늘 하루 몇 잔 드셨는지 궁금합니다.\nㅤ\n(출처: 4070 건강한 인생 수다방 물 마시기 도장 참여글 · 2026.12.29)","comment":"저는 세 잔째입니다.\nㅤ\n식후에 따뜻한 물 한 잔씩 마시려고 해도 하루에 여섯 잔 채우기가 쉽지 않네요.\nㅤ\n다들 몇 잔째인지 숫자만 남겨 주세요.","images":[{"name":"H-028_참여_따뜻한물한잔_몇잔째도장.jpg","src":"images/H-028_참여_따뜻한물한잔_몇잔째도장.jpg"}],"c_line1":"오늘 따뜻한 물","c_line2":"몇 잔째 마셨나요","c_foot":"숫자만 댓글로 남겨 주세요","time":"15:22","memo":"권장 시각 15:22 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_15","num":"H-015","kind":"romance","tag":"로맨스","board":"4070 썰·사연","title":"도서관 신문 코너에서 늘 같은 시간에 오시던 분이 우산을 건넸습니다","body":"아는 형님이 겪은 일인데 남 일 같지 않게 들려옵니다.\nㅤ\n형님은 은퇴하고 나서 매일 오전 동네 도서관 신문 코너에 앉는 게 하루 일과가 됐습니다.\nㅤ\n그 자리에는 늘 같은 시간에 오시는 한 분이 있었습니다.\nㅤ\n얼굴만 익히고 인사는 한두 번 했을 뿐인 사이였습니다.\nㅤ\n그날은 눈이 아니라 비가 내리는데 우산을 안 가져왔다고 합니다.\nㅤ\n신문을 다 읽고 나서 로비에 서 있는데, 그분이 우산을 두고 가면서 '저는 차라서 괜찮습니다' 하고 웃으셨습니다.\nㅤ\n형님은 빌린 우산을 갚으러 갈 핑계가 생겨서 다음 날 일부러 그 시간에 갔다고 합니다.\nㅤ\n우산을 돌려드리고 커피 한 잔을 사 드렸습니다.\nㅤ\n도서관 1층 작은 카페에서 두 사람은 그동안 나눠 보지 못한 얘기를 나눴습니다.\nㅤ\n아내를 먼저 보낸 지 칠 년, 그분은 남편을 보낸 지 오 년이 된 분이었습니다.\nㅤ\n두 사람은 서로에게 무슨 말을 해야 할지 몰라 처음엔 자꾸 웃기만 했다고 합니다.\nㅤ\n그 뒤로 두 사람은 신문을 읽고 나면 꼭 한 잔씩 마시고 헤어지는 사이가 됐습니다.\nㅤ\n형님은 오늘 아침에도 머리를 다듬고 도서관으로 나간다고 했습니다.\nㅤ\n봄이 오면 서로 다른 자리에 앉지 않고 마주 앉아 신문을 같이 보자고 했답니다.","comment":"우산을 갚으러 갈 핑계가 생기더니 결국 커피 한 잔까지 이어졌다네요.\nㅤ\n예순이 넘어서도 설렘은 그렇게 조용히 찾아오더라고요.","images":[{"name":"H-015_로맨스_도서관신문코너_우산한자루.jpg","src":"images/H-015_로맨스_도서관신문코너_우산한자루.jpg"}],"c_line1":"신문 코너에서 매일 보던 분","c_line2":"우산 한 자루를 건넸습니다","c_foot":"4070 건강한 인생 수다방 · 4070 썰·사연","time":"15:38","memo":"권장 시각 15:38 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""}],"t18":[{"key":"c2_1229_14","num":"H-014","kind":"info","tag":"요양보호사","board":"요양·돌봄·자격증 방","title":"장기요양 수가 내년에 3.3%에서 3.8% 오릅니다, 요양원 하루 96,380원","body":"요양원이나 방문요양을 이용하시는 분들은 내년 1월 청구서가 조금 달라집니다.\nㅤ\n장기요양기관이 받는 수가가 서비스별로 3.3~3.8% 오릅니다.\nㅤ\n지난 10월 30일 장기요양위원회에서 의결된 금액이고, 지금은 고시를 앞두고 행정예고를 마친 상태입니다.\nㅤ\n12월 28일 기준으로 아직 고시가 게시되지 않았으니, 1월에 청구서를 받으시면 한 번 더 확인해 보셔야 합니다.\nㅤ\n가장 많이 쓰는 방문요양 180분은 57,020원에서 59,190원으로, 하루 2,170원 오릅니다.\nㅤ\n요양원으로 불리는 노인요양시설의 1일 수가는 1등급 기준 93,070원에서 96,380원이 됩니다.\nㅤ\n2등급은 86,340원에서 89,410원, 3~5등급은 81,540원에서 84,440원입니다.\nㅤ\n주야간보호 8~10시간 3등급은 59,640원에서 61,750원으로 오릅니다.\nㅤ\n중요한 것은 본인부담률이 그대로라는 점입니다.\nㅤ\n재가급여는 15%, 시설급여는 20%로 이번 결정에서 바뀌지 않았습니다.\nㅤ\n그래서 수가가 오른 만큼 본인부담금도 같은 비율로 조금씩 늘어납니다.\nㅤ\n방문요양 180분 한 번에 내는 돈은 8,553원에서 8,879원으로 326원 늘어납니다.\nㅤ\n요양원 1등급은 하루 본인부담이 18,614원에서 19,276원으로 662원 오릅니다.\nㅤ\n간호사 방문 가산액이 3,000원에서 5,000원으로 오르지만, 이 인상분은 수급자 부담이 늘지 않습니다.\nㅤ\n식재료비나 상급 침실료, 이·미용비 같은 비급여는 수가와 별개로 시설이 정합니다.\nㅤ\n돌봄 제도가 바뀌면 이 방 요양·돌봄 게시판에 먼저 정리해 두겠습니다.\nㅤ\n내 등급의 월 한도액과 본인부담금은 국민건강보험공단 1577-1000이나 장기요양기관에서 확인하시면 됩니다.\nㅤ\n(출처: 보건복지부 제5차 장기요양위원회 의결(2026.10.30), 장기요양 수가 고시 개정안 행정예고(2026.12.16~23) · 기준일 2026.12.29)","comment":"수가가 오르면 본인부담금도 같이 오르니, 1월 첫 청구서는 꼭 확인해 보세요.\nㅤ\n방문요양 180분은 326원, 요양원 1등급은 하루 662원 정도 늘어나요.","images":[{"name":"H-014_정보_장기요양수가_요양원하루96380원.jpg","src":"images/H-014_정보_장기요양수가_요양원하루96380원.jpg"}],"c_line1":"내년 장기요양 수가 인상","c_line2":"요양원 하루 96,380원","c_foot":"국민건강보험공단 1577-1000 · 2026.12.29","time":"18:20","memo":"권장 시각 18:20 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_29","num":"H-029","kind":"share","tag":"꿀팁","board":"오늘의 건강·생활정보","title":"겨울에 무릎·허리 시릴 때, 나만의 5분 관리법 한 줄 나눠요","body":"추운 날이면 앉았다 일어설 때 무릎이 뻣뻣하고 허리가 뻐근하신 분들 많으시지요.\nㅤ\n각자 집에서 해 보는 5분 관리법 한 줄씩 나눠 주시면 좋겠습니다.\nㅤ\n저는 아침에 이불 속에서 발목을 열 번씩 돌리고, 세수하러 가기 전에 무릎을 따뜻한 수건으로 감싸 5분을 쉬는 게 전부입니다.\nㅤ\n어떤 분은 욕실에서 온수로 종아리부터 허벅지까지 샤워를 해 주시기도 하고, 어떤 분은 전기매트를 낮게 틀어 놓고 허리를 데우시기도 하더라고요.\nㅤ\n제 주변에도 찜질방과 파스, 온찜질 약까지 방법이 다 달랐습니다.\nㅤ\n민간 방법은 사람마다 맞는 게 다르니 내가 해 보니 좋았다는 정도로만 적어 주시면 되겠습니다.\nㅤ\n통증이 오래가거나 붓는 날에는 꼭 병원이나 약국에 문의하시는 게 먼저입니다.\nㅤ\n여러분만의 5분 관리법은 무엇인지 궁금합니다.\nㅤ\n(출처: 4070 건강한 인생 수다방 겨울 관절 관리 꿀팁 나눔 · 2026.12.29)","comment":"저는 아침에 이불 속에서 발목 돌리기부터 합니다.\nㅤ\n이어서 따뜻한 수건으로 무릎 데우기까지 하면 5분이면 끝나요.\nㅤ\n다들 어떻게 관리하시는지 한 줄씩 보태 주세요.","images":[{"name":"H-029_참여_무릎허리시릴때_5분관리법.jpg","src":"images/H-029_참여_무릎허리시릴때_5분관리법.jpg"}],"c_line1":"무릎·허리 시릴 때","c_line2":"나만의 5분 관리법","c_foot":"병원·약 얘기도 편하게","time":"18:33","memo":"권장 시각 18:33 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_13","num":"H-013","kind":"trip","tag":"여행·맛집","board":"시니어 추천 맛집·나들이","title":"창녕 부곡온천, 78℃ 유황온천에 무료 족욕까지 주말 겨울 나들이","body":"겨울에 몸을 녹이기 좋은 곳으로 창녕 부곡온천을 권해 드립니다.\nㅤ\n부곡면 거문리 일대가 온천 관광특구로 지정돼 있고, 물 온도가 78℃까지 오르는 유황 온천으로 알려져 있습니다.\nㅤ\n돈을 내고 온천장에 들어가지 않아도 족욕은 무료로 할 수 있습니다.\nㅤ\n족욕장은 한울공원과 소공원 두 곳에 있고, 토요일·일요일과 공휴일 오후 2시부터 6시까지 엽니다.\nㅤ\n토요일에 한울공원 라이브 공연이 있는 날에는 밤 9시까지 연다고 합니다.\nㅤ\n평일에는 열지 않으니 족욕이 목적이면 주말이나 공휴일 오후로 시간을 맞추세요.\nㅤ\n휴장일은 7~8월과 1월 1일, 설날과 추석 당일입니다.\nㅤ\n수건과 갈아 신을 양말을 챙기면 훨씬 편합니다.\nㅤ\n부곡터미널 앞 르네상스관도 무료입니다.\nㅤ\n온천이 생기는 원리를 보여 주는 전시와 옛 노래를 듣는 음악 감상실이 있어 어르신들이 편히 쉬다 오기 좋습니다.\nㅤ\n르네상스관은 오전 9시부터 오후 6시까지 열고 입장은 오후 5시 30분까지이며, 매주 월요일과 1월 1일, 설·추석 당일은 쉽니다.\nㅤ\n휠체어와 유모차도 빌릴 수 있습니다.\nㅤ\n공설주차장은 1,360대가 들어가고 주차비를 받지 않습니다.\nㅤ\n온천장과 숙박시설의 이용 시간과 입욕료는 곳마다 다르니 가시려는 곳에 먼저 물어보시는 게 좋습니다.\nㅤ\n겨울이라도 물 밖으로 나오면 금방 추워지니 상체를 따뜻하게 입고 가세요.\nㅤ\n문의는 창녕군청 관광체육과 온천팀 055) 530-1591입니다.\nㅤ\n(출처: 창녕군 문화관광 누리집 시설안내, 한국관광공사 열린관광 부곡온천 관광특구 안내, 인포매틱스뷰(2026.12.25) · 기준일 2026.12.29)","comment":"족욕장은 주말과 공휴일 오후 2시에 열고 1월 1일은 쉬어요.\nㅤ\n부곡터미널 앞 르네상스관도 무료라 같이 들르기 좋아요.","images":[{"name":"H-013_여행_창녕부곡온천_무료족욕유황온천.jpg","src":"images/H-013_여행_창녕부곡온천_무료족욕유황온천.jpg"}],"c_line1":"창녕 부곡온천","c_line2":"무료 족욕·78℃ 유황온천","c_foot":"창녕군 관광체육과 온천팀 055) 530-1591","time":"18:55","memo":"권장 시각 18:55 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""}],"t20":[{"key":"c2_1229_25","num":"H-025","kind":"info","tag":"요양보호사","board":"요양·돌봄·자격증 방","title":"요양병원 간병비도 건강보험으로, 내년 상반기 시범사업 목표","body":"요양병원에 오래 계시면 간병비가 한 달에 60만~90만 원씩 나옵니다.\nㅤ\n이 간병비에 건강보험을 적용하는 시범사업이 내년 상반기를 목표로 추진되고 있습니다.\nㅤ\n보건복지부는 지난 12월 9일 공청회를 열어 세부 추진계획을 공개했습니다.\nㅤ\n다만 아직 건강보험정책심의위원회 의결과 최종 확정을 거치지 않은 계획안입니다.\nㅤ\n계획안을 보면 환자 본인부담률은 20~30%이고, 의료급여 대상자와 차상위 계층은 더 깎아 줍니다.\nㅤ\n간병료는 하루 5만 7천 원에서 8만 6천 원까지 네 단계로 나뉩니다.\nㅤ\n입원 기간이 120일을 넘으면 간병료를 줄이고 본인부담률을 올려 최대 70%까지 받도록 하는 방안이 담겼습니다.\nㅤ\n복지부는 이 부분이 확정된 계획은 아니라고 선을 그었습니다.\nㅤ\n시작 규모는 병원형 20곳과 병동형 315곳이고, 대상은 의료·간병 필요도가 높은 환자부터입니다.\nㅤ\n간병인은 병원이 직접 고용하는 것을 원칙으로 합니다.\nㅤ\n2030년까지 대상자를 8만 5,000명으로 늘리는 것이 목표입니다.\nㅤ\n의료급여 수급자는 따로 2027년 하반기를 목표로 준비하고 있습니다.\nㅤ\n내년 상반기에 요양병원에 입원하실 일이 있다면, 시범사업 참여 병원인지 먼저 확인해 보시는 게 좋습니다.\nㅤ\n돌봄 관련 새 소식은 이 방 요양·돌봄 게시판에 계속 챙겨 올리겠습니다.\nㅤ\n자세한 일정은 보건복지부 129나 국민건강보험공단 1577-1000에서 안내받을 수 있습니다.\nㅤ\n(출처: 보건복지부 요양병원 간병서비스 제도화 시범사업 추진계획 공청회(2026.12.9), 보건복지부 요양병원 의료혁신 추진방향(2026.7.28) · 기준일 2026.12.29)","comment":"간병비 지원은 아직 공청회 단계라 확정 전이에요.\nㅤ\n시범 참여 병원이 정해지면 공단 대표번호 1577-1000으로 물어보시면 돼요.","images":[{"name":"H-025_정보_요양병원간병비_건강보험시범사업.jpg","src":"images/H-025_정보_요양병원간병비_건강보험시범사업.jpg"}],"c_line1":"요양병원 간병비도 건강보험","c_line2":"내년 상반기 시범사업 추진","c_foot":"보건복지부 129 · 2026.12.29","time":"19:59","memo":"권장 시각 19:59 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_24","num":"H-024","kind":"romance","tag":"로맨스","board":"4070 썰·사연","title":"시험 준비반에서 빌려준 필기 노트 한 권이 인연이 됐습니다","body":"지인이 다니는 요양보호사 학원에서 있던 일이라며 들려준 사연입니다.\nㅤ\n50대 후반의 한 분이 자격증 시험을 준비하러 학원 문을 열었습니다.\nㅤ\n오랜만에 책을 펴다 보니 필기 속도가 다른 수강생을 따라가지 못했습니다.\nㅤ\n그런데 옆자리 남자 분이 수업이 끝날 때마다 자기 노트를 빌려주었습니다.\nㅤ\n노트에는 글씨가 또박또박하고, 중요한 부분에는 밑줄과 별표가 정성스레 붙어 있었습니다.\nㅤ\n처음에는 고맙다는 인사만 하고 아무것도 묻지 못했습니다.\nㅤ\n그런데 어느 날 노트 마지막 쪽에 '오늘도 수고하셨습니다'라는 한 줄이 적혀 있었습니다.\nㅤ\n그때부터 두 사람은 수업이 끝나면 학원 앞에서 커피를 한 잔씩 나눠 마시게 됐습니다.\nㅤ\n두 사람 다 한 번씩 가정을 이룬 적이 있고, 지금은 각자 다른 자리에 살고 있습니다.\nㅤ\n그래도 서로의 하루를 묻고, 시험이 끝난 뒤에는 같이 채점을 해 보기로 했습니다.\nㅤ\n지인은 그 노트 한 권을 아직도 가방에 넣고 다닙니다.\nㅤ\n자격증과 함께, 그 겨울에 받은 가장 다정한 선물이라고 합니다.","comment":"시험보다 노트 마지막 쪽 한 줄이 더 오래 남았겠어요.\nㅤ\n오십대에 시작한 공부가 이렇게 두 사람을 이어 줄 줄은 몰랐네요.","images":[{"name":"H-024_로맨스_요양보호사시험반_필기노트.jpg","src":"images/H-024_로맨스_요양보호사시험반_필기노트.jpg"}],"c_line1":"요양보호사 시험 준비반","c_line2":"빌려준 필기 노트 한 권","c_foot":"4070 건강한 인생 수다방 · 4070 썰·사연","time":"20:12","memo":"권장 시각 20:12 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""},{"key":"c2_1229_18","num":"H-018","kind":"trip","tag":"여행·맛집","board":"시니어 추천 맛집·나들이","title":"거창 창포원, 65세 무료에 열대식물원까지 겨울 나들이","body":"거창군 남상면에 있는 창포원은 겨울에도 걸을거리가 많은 정원입니다.\nㅤ\n입장료는 개인 3,000원인데, 만 65세 이상과 6세 이하, 장애인, 기초생활수급자는 신분증이나 증빙만 내면 무료입니다.\nㅤ\n수변생태정원은 오전 9시부터 오후 8시까지 열고, 열대식물원은 오전 9시부터 오후 6시까지입니다.\nㅤ\n매주 수요일은 쉬는 날이니 수요일을 피해 가시면 됩니다.\nㅤ\n겨울의 볼거리는 열대식물원입니다.\nㅤ\n아열대원, 지중해원, 선인장원, 난초원, 유실수원, 온대식물원 6개 구역에 190종 4,500본의 식물이 있어 바람 부는 날에도 따뜻하게 볼 수 있습니다.\nㅤ\n실내에는 북카페도 있어 앉아서 쉬다 오기 좋습니다.\nㅤ\n야외 수변생태정원은 평지로 이어지는 데크와 산책로 위주라 천천히 걷기 좋고, 겨울에는 억새와 갈대가 바람에 흔들립니다.\nㅤ\n다만 동절기에는 결빙 구간이 생길 수 있으니 발밑을 살피세요.\nㅤ\n주차장은 유료지만 30분까지는 무료이고, 1시간까지 1,000원, 하루 최대 5,000원입니다.\nㅤ\n전기·하이브리드 차량과 경차, 장애인 차량은 주차비를 절반 깎아 줍니다.\nㅤ\n자전거 대여소는 겨울에 오전 9시부터 오후 4시 30분까지만 엽니다.\nㅤ\n치유센터 족욕체험은 30분에 5,000원이니 발이 시릴 때 들르기 좋습니다.\nㅤ\n문의는 거창창포원 055) 940-8840입니다.\nㅤ\n(출처: 거창창포원 공식 누리집 운영안내·이용요금, 거창군 공식블로그(2026.2.10), 한국관광공사 관광정보 · 기준일 2026.12.29)","comment":"65세 이상은 신분증만 보여 주면 입장료가 없어요.\nㅤ\n매주 수요일은 쉬는 날이고, 주차는 30분까지 무료예요.","images":[{"name":"H-018_여행_거창창포원_65세무료열대식물원.jpg","src":"images/H-018_여행_거창창포원_65세무료열대식물원.jpg"}],"c_line1":"거창 창포원","c_line2":"65세 무료·열대식물원","c_foot":"거창창포원 055) 940-8840","time":"20:26","memo":"권장 시각 20:26 · 한 탭에 12~20분 간격 · 정시 회피 · 다른 카페와 같은 분 금지","note":""}]};
+
+const KIND_LABEL = {"info": "정보", "hook": "후킹 썰", "quote": "감동 글귀", "romance": "로맨스", "trip": "여행·맛집", "share": "참여"};
+const TAB_ALIAS = {};
+let curTab = localStorage.getItem('c2_1230ts_eaa81f91f1a2_tab') || 't09';
+const tabFromUrl = () => { let k = new URLSearchParams(location.search).get('tab') || ''; if (!k && location.hash.length > 1) { try { k = decodeURIComponent(location.hash.slice(1)); } catch (e) { k = location.hash.slice(1); } } if (TAB_ALIAS[k]) k = TAB_ALIAS[k]; return DATA[k] ? k : ''; };
+if (tabFromUrl()) curTab = tabFromUrl();
+if (!DATA[curTab]) curTab = 't09';
+const listEl = document.getElementById('list');
+const toastEl = document.getElementById('toast');
+const hideDoneEl = document.getElementById('hideDone');
+hideDoneEl.checked = localStorage.getItem('c2_1230ts_eaa81f91f1a2_hide') === '1';
+let toastTimer = null;
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+function isDone(k) { return localStorage.getItem('c2_1230ts_eaa81f91f1a2_done_' + k) === '1'; }
+function setDone(k, v) {
+  if (v) localStorage.setItem('c2_1230ts_eaa81f91f1a2_done_' + k, '1');
+  else localStorage.removeItem('c2_1230ts_eaa81f91f1a2_done_' + k);
+}
+function copyText(ta, label) {
+  ta.focus(); ta.select();
+  try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+  const done = () => toast(label + ' 복사됐어요 · Ctrl+V');
+  const fallback = () => {
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    toast(ok ? label + ' 복사됐어요 · Ctrl+V' : label + ' 선택됨 · Ctrl+C 해 주세요');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+function execCopyImg(imgEl) {
+  try {
+    const box = document.createElement('div');
+    box.contentEditable = 'true';
+    box.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    const t = document.createElement('img');
+    t.src = imgEl.currentSrc || imgEl.src;
+    box.appendChild(t);
+    document.body.appendChild(box);
+    const sel = window.getSelection();
+    const r = document.createRange();
+    r.selectNode(t);
+    sel.removeAllRanges();
+    sel.addRange(r);
+    const ok = document.execCommand('copy');
+    sel.removeAllRanges();
+    document.body.removeChild(box);
+    return ok;
+  } catch (e) { return false; }
+}
+function copyImage(imgEl) {
+  const FAIL = '사진 위 우클릭 → 이미지 복사 해 주세요';
+  const fallback = () => {
+    toast(execCopyImg(imgEl) ? '사진 복사됐어요 · 당근에서 Ctrl+V!' : FAIL);
+  };
+  if (!imgEl.complete || !imgEl.naturalWidth) {
+    toast('사진을 아직 불러오는 중이에요 · 잠깐 뒤 다시 눌러 주세요');
+    return;
+  }
+  try {
+    const c = document.createElement('canvas');
+    c.width = imgEl.naturalWidth;
+    c.height = imgEl.naturalHeight;
+    c.getContext('2d').drawImage(imgEl, 0, 0);
+    if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
+      c.toBlob((blob) => {
+        if (!blob) { fallback(); return; }
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(() => {
+          toast('사진 복사됐어요 · 당근에서 Ctrl+V!');
+        }).catch(fallback);
+      }, 'image/png');
+    } else {
+      fallback();
+    }
+  } catch (e) {
+    fallback();
+  }
+}
+function autoH(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight + 4, 420) + 'px';
+}
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === curTab));
+  const items = DATA[curTab];
+  let d = 0; items.forEach(p => { if (isDone(p.key)) d++; });
+  document.getElementById('doneCnt').textContent = String(d);
+  document.getElementById('totCnt').textContent = String(items.length);
+
+  const shown = hideDoneEl.checked ? items.filter(p => !isDone(p.key)) : items;
+  listEl.innerHTML = '';
+  if (!shown.length) {
+    listEl.innerHTML = '<div class="empty">이 탭은 다 올렸어요!</div>';
+    return;
+  }
+  shown.forEach(p => {
+    const done = isDone(p.key);
+    const card = document.createElement('article');
+    card.className = 'card' + (done ? ' done' : '');
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    const info = document.createElement('div');
+    const kindLbl = KIND_LABEL[p.kind] || p.kind;
+    const kindTagHtml = '<span class="tag kind k-' + p.kind + '">' + kindLbl + '</span>';
+    const tagHtml = (kindLbl === p.tag) ? '' : '<span class="tag">' + p.tag + '</span>';
+    info.innerHTML = '<div class="meta"><span class="time-badge">' + (p.time || '') + '</span><span class="num">#' + p.num + '</span>' + kindTagHtml + tagHtml + '<span class="brd">' + p.board + '</span></div>';
+    const h2 = document.createElement('h2'); h2.className = 'card-title'; h2.textContent = p.title;
+    info.appendChild(h2);
+    if (p.memo) { const memoEl = document.createElement('div'); memoEl.className = 'memo'; memoEl.textContent = p.memo; info.appendChild(memoEl); }
+    if (p.note) { const noteEl = document.createElement('div'); noteEl.className = 'note-line'; noteEl.textContent = '메모: ' + p.note; info.appendChild(noteEl); }
+
+    const dbtn = document.createElement('button');
+    dbtn.className = 'done-btn';
+    dbtn.type = 'button';
+    dbtn.textContent = done ? '✓ 올림' : '올림 표시';
+    const toggle = (e) => {
+      if (e) e.stopPropagation();
+      const now = !isDone(p.key);
+      setDone(p.key, now);
+      toast(now ? '#' + p.num + ' 올림 표시했어요' : '#' + p.num + ' 표시 풀었어요');
+      render();
+    };
+    dbtn.addEventListener('click', toggle);
+    head.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      if (card.classList.contains('done')) card.classList.remove('done');
+      else card.classList.add('done');
+      card.querySelectorAll('textarea').forEach(autoH);
+    });
+    head.append(info, dbtn);
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const imgCol = document.createElement('div');
+    imgCol.className = 'img-col';
+    p.images.forEach(imObj => {
+      const box = document.createElement('div'); box.className = 'img-box';
+      const im = document.createElement('img');
+      im.src = imObj.src;
+      im.alt = p.title;
+      im.draggable = true;
+      im.crossOrigin = 'anonymous';
+      im.decoding = 'async';
+      im.addEventListener('error', () => {
+        const h = document.createElement('div');
+        h.className = 'img-hint';
+        h.textContent = '사진을 불러오지 못했어요 · 새로고침 해 주세요';
+        imgCol.appendChild(h);
+      });
+      const acts = document.createElement('div'); acts.className = 'img-actions';
+      const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn primary full'; cb.textContent = '사진 복사';
+      cb.addEventListener('click', () => copyImage(im));
+      const save = document.createElement('a');
+      save.className = 'btn link';
+      save.href = imObj.src;
+      save.download = imObj.name;
+      save.textContent = '저장';
+      save.addEventListener('click', () => { toast('다운로드 폴더에 저장됐어요'); });
+      acts.append(cb, save);
+      box.append(im, acts);
+      imgCol.appendChild(box);
+      const hint = document.createElement('div'); hint.className = 'img-hint';
+      hint.textContent = imObj.name + ' (우클릭 복사·드래그 가능)';
+      imgCol.appendChild(hint);
+    });
+
+    const fields = document.createElement('div'); fields.className = 'fields';
+    const mk = (lbl, val, primary, rows) => {
+      const f = document.createElement('div'); f.className = 'field';
+      const fh = document.createElement('div'); fh.className = 'field-head';
+      const fl = document.createElement('span'); fl.className = 'field-label'; fl.textContent = lbl;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (primary ? ' primary' : ''); b.textContent = '복사';
+      const ta = document.createElement('textarea'); ta.className = 'copy-ta'; ta.readOnly = true; ta.rows = rows; ta.value = val;
+      b.addEventListener('click', () => copyText(ta, lbl));
+      fh.append(fl, b); f.append(fh, ta); fields.appendChild(f);
+      return ta;
+    };
+    const t1 = mk('게시판', p.board, false, 1);
+    const t2 = mk('제목', p.title, false, 2);
+    const t3 = mk('본문', p.body, true, 6);
+    const t4 = mk('첫 댓글', p.comment, false, 3);
+
+    body.append(imgCol, fields);
+    card.append(head, body);
+    listEl.appendChild(card);
+    requestAnimationFrame(() => { autoH(t1); autoH(t2); autoH(t3); autoH(t4); });
+  });
+}
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    curTab = t.dataset.tab;
+    localStorage.setItem('c2_1230ts_eaa81f91f1a2_tab', curTab);
+    window.scrollTo(0, 0);
+    render();
+  });
+});
+hideDoneEl.addEventListener('change', () => {
+  localStorage.setItem('c2_1230ts_eaa81f91f1a2_hide', hideDoneEl.checked ? '1' : '0');
+  render();
+});
+window.addEventListener('hashchange', () => { const k = tabFromUrl(); if (k) { curTab = k; window.scrollTo(0, 0); render(); } });
+render();
+
+</script>
+</body>
+</html>
