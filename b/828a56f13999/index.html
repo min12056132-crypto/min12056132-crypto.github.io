@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>경남생활 혜택방 12/31 중복 제거판 (블루 에디션 · 4탭)</title>
+<style>
+:root {
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --line: #E5E7EB;
+  --text: #111827;
+  --muted: #6B7280;
+  --key: #111827;
+  --on-key: #FFFFFF;
+  --orange: #FF6F0F;
+  --green: #16A34A;
+  --green-bg: #DCFCE7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.48;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.top-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+.badge { font-size: 12px; font-weight: 700; color: var(--orange); background: #FFF1E6; padding: 3px 9px; border-radius: 999px; }
+.progress { font-size: 13px; font-weight: 700; color: var(--muted); }
+.progress strong { color: var(--green); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tab {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab.active { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.chk-hide {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+.wrap { max-width: 980px; margin: 14px auto 60px; padding: 0 16px; }
+.guide {
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #9A3412;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.list { display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.card.done { opacity: 0.55; }
+.card.done .card-body { display: none; }
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+.meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.num { font-size: 12px; font-weight: 800; color: var(--muted); }
+.tag { font-size: 11.5px; font-weight: 700; background: var(--fill); padding: 2px 8px; border-radius: 999px; }
+.brd { font-size: 12px; font-weight: 700; color: var(--orange); }
+.card-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.done-btn {
+  min-width: 78px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid #D1D5DB;
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.card.done .done-btn { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.card-body { margin-top: 14px; display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .card-body { grid-template-columns: 1fr; } }
+.img-col { display: flex; flex-direction: column; gap: 8px; }
+.img-box { background: var(--fill); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.img-box img { display: block; width: 100%; height: auto; cursor: grab; }
+.img-actions { display: flex; gap: 6px; padding: 8px; background: var(--fill); }
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.btn.full { flex: 1; }
+.img-hint { font-size: 11.5px; color: var(--muted); text-align: center; }
+.fields { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.field {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.field-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+.field ta, textarea.copy-ta {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.52;
+  resize: vertical;
+  outline: none;
+  padding: 0;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--key);
+  color: #FFFFFF;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s, transform .15s;
+  z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.empty { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 15px; }
+
+.btn.link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.img-box img { -webkit-user-drag: element; }
+.note { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 2px; }
+
+.tag.kind.k-info { background: #DCFCE7; color: #166534; }
+.tag.kind.k-hook { background: #FFE4E6; color: #BE123C; }
+.tag.kind.k-quote { background: #FEF3C7; color: #92400E; }
+.tag.kind.k-romance { background: #FCE7F3; color: #9D174D; }
+.tag.kind.k-trip { background: #CCFBF1; color: #0F766E; }
+
+:root { --bg:#EFF6FF; --card:#FFFFFF; --fill:#F0F6FF; --line:#D6E4FA; --text:#0F1B33; --muted:#5B6B84; --key:#1D4ED8; --on-key:#FFFFFF; --orange:#1D4ED8; --green:#1D4ED8; --green-bg:#DBEAFE; }
+body { background: var(--bg); }
+.top { background: rgba(239,246,255,0.96); }
+.badge { color:#1D4ED8; background:#DBEAFE; }
+.guide { background:#EFF6FF; border-color:#BFDBFE; color:#1E3A8A; }
+.brd { color:#1D4ED8; }
+.tag.kind.k-share { background:#DBEAFE; color:#1E40AF; }
+.memo { display:inline-block; margin-top:6px; font-size:12.5px; font-weight:700; color:#1D4ED8; background:#DBEAFE; border:1px solid #BFDBFE; border-radius:8px; padding:4px 9px; }
+.note-line { margin-top:4px; font-size:12px; color:#5B6B84; }
+
+.sched { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+.sched-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.sched-chip { font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--fill); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; white-space: nowrap; }
+.sched-chip b { color: var(--key); font-weight: 800; margin-right: 4px; }
+.sched-chip em { font-style: normal; font-weight: 800; color: var(--text); margin-left: 4px; }
+.sched-note { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--key); }
+.time-badge { display: inline-block; font-size: 15px; font-weight: 800; color: var(--on-key); background: var(--key); border-radius: 8px; padding: 2px 9px; letter-spacing: 0.02em; }
+
+.dedup { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; color: var(--text); }
+.dedup-line { font-weight: 700; }
+.dedup-line b { color: var(--key); }
+.dedup-details { margin-top: 6px; }
+.dedup-details summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+.dedup-details ul { margin: 8px 0 0; padding-left: 18px; }
+.dedup-details li { margin: 3px 0; line-height: 1.45; }
+.dedup-t { display: inline-block; min-width: 42px; font-weight: 800; color: var(--key); }
+.dedup-num { font-weight: 700; color: var(--muted); margin-right: 4px; }
+.dedup a { color: var(--key); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h1>경남생활 혜택방 12/31 중복 제거판 (블루 에디션 · 4탭)</h1>
+        <span class="badge">블루 에디션 · 12/31 중복 제거판 · 실측 18:45 기준 · 남은 14편</span>
+      </div>
+      <div class="progress">이 탭 올림 <strong id="doneCnt">0</strong> / <span id="totCnt">0</span></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="t1">1차 저녁 · 4편</button>
+      <button class="tab" data-tab="t2">2차 저녁 · 4편</button>
+      <button class="tab" data-tab="t3">3차 밤 · 3편</button>
+      <button class="tab" data-tab="t4">4차 마무리 · 3편</button>
+      <label class="chk-hide"><input type="checkbox" id="hideDone"> 올린 글 숨기기</label>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="dedup" id="dedup">
+    <div class="dedup-line"><b>12/31 중복 제거판 · 실측 18:45 기준</b> · 남은 14편 · 제외된 기게시 14편</div>
+    <details class="dedup-details"><summary>제외된 기게시 14편 보기 (오늘 이미 올라간 글)</summary>
+      <ul>
+        <li><span class="dedup-t">09:25</span><span class="dedup-num">GN-254</span> 오늘 12월 31일 마감, 겨울 에너지바우처와 자동차세 2기분 놓치지 마세요 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%98%A4%EB%8A%98-12%EC%9B%94-31%EC%9D%BC-%EB%A7%88%EA%B0%90-%EA%B2%A8%EC%9A%B8-%EC%97%90%EB%84%88%EC%A7%80%EB%B0%94%EC%9A%B0%EC%B2%98%EC%99%80-%EC%9E%90%EB%8F%99%EC%B0%A8%EC%84%B8-2%EA%B8%B0%EB%B6%84-%EB%86%93%EC%B9%98%EC%A7%80-%EB%A7%88%EC%84%B8%EC%9A%94-PMYmk8OP" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">09:25</span><span class="dedup-num">GN-236</span> 우리 집 댕냥이 오늘 제일 웃긴 사진 자랑해 주세요 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%9A%B0%EB%A6%AC-%EC%A7%91-%EB%8C%95%EB%83%A5%EC%9D%B4-%EC%98%A4%EB%8A%98-%EC%A0%9C%EC%9D%BC-%EC%9B%83%EA%B8%B4-%EC%82%AC%EC%A7%84-%EC%9E%90%EB%9E%91%ED%95%B4-%EC%A3%BC%EC%84%B8%EC%9A%94-PxmaB7Dd" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">09:26</span><span class="dedup-num">GN-251</span> 양산 천성산 해맞이 공식행사 원효암 주차장으로 변경, 일출 7시 26분 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%96%91%EC%82%B0-%EC%B2%9C%EC%84%B1%EC%82%B0-%ED%95%B4%EB%A7%9E%EC%9D%B4-%EA%B3%B5%EC%8B%9D%ED%96%89%EC%82%AC-%EC%9B%90%ED%9A%A8%EC%95%94-%EC%A3%BC%EC%B0%A8%EC%9E%A5%EC%9C%BC%EB%A1%9C-%EB%B3%80%EA%B2%BD-%EC%9D%BC%EC%B6%9C-7%EC%8B%9C-26%EB%B6%84-j8nzDDqP" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:26</span><span class="dedup-num">GN-233</span> 문 닫는 철물점이 가게 앞에 붙인 종이 한 장…이웃들이 줄을 섰습니다 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EB%AC%B8-%EB%8B%AB%EB%8A%94-%EC%B2%A0%EB%AC%BC%EC%A0%90%EC%9D%B4-%EA%B0%80%EA%B2%8C-%EC%95%9E%EC%97%90-%EB%B6%99%EC%9D%B8-%EC%A2%85%EC%9D%B4-%ED%95%9C-%EC%9E%A5%EC%9D%B4%EC%9B%83%EB%93%A4%EC%9D%B4-%EC%A4%84%EC%9D%84-%EC%84%B0%EC%8A%B5%EB%8B%88%EB%8B%A4-PMYmybWP" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:26</span><span class="dedup-num">GN-234</span> 양산 출산장려금 내년부터 첫째 100만·둘째 200만·셋째 300만 원 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%96%91%EC%82%B0-%EC%B6%9C%EC%82%B0%EC%9E%A5%EB%A0%A4%EA%B8%88-%EB%82%B4%EB%85%84%EB%B6%80%ED%84%B0-%EC%B2%AB%EC%A7%B8-100%EB%A7%8C%EB%91%98%EC%A7%B8-200%EB%A7%8C%EC%85%8B%EC%A7%B8-300%EB%A7%8C-%EC%9B%90-dDnL15VA" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:27</span><span class="dedup-num">GN-219</span> 나이는 나이대로 먹는 거고, 마음은 마음대로 늙지 않는 거라더군요 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EB%82%98%EC%9D%B4%EB%8A%94-%EB%82%98%EC%9D%B4%EB%8C%80%EB%A1%9C-%EB%A8%B9%EB%8A%94-%EA%B1%B0%EA%B3%A0-%EB%A7%88%EC%9D%8C%EC%9D%80-%EB%A7%88%EC%9D%8C%EB%8C%80%EB%A1%9C-%EB%8A%99%EC%A7%80-%EC%95%8A%EB%8A%94-%EA%B1%B0%EB%9D%BC%EB%8D%94%EA%B5%B0%EC%9A%94-dY4v5Z3P" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:27</span><span class="dedup-num">GN-232</span> 비 오는 날 시장 생선가게에서 시작된 사랑, 두 팩 사 가면 반값이었습니다 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EB%B9%84-%EC%98%A4%EB%8A%94-%EB%82%A0-%EC%8B%9C%EC%9E%A5-%EC%83%9D%EC%84%A0%EA%B0%80%EA%B2%8C%EC%97%90%EC%84%9C-%EC%8B%9C%EC%9E%91%EB%90%9C-%EC%82%AC%EB%9E%91-%EB%91%90-%ED%8C%A9-%EC%82%AC-%EA%B0%80%EB%A9%B4-%EB%B0%98%EA%B0%92%EC%9D%B4%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4-Pmo0zJlj" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:28</span><span class="dedup-num">GN-255</span> 2027년 소상공인 정책자금 4조 5,500억, 1월 4일 대리대출부터 접수 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/2027%EB%85%84-%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8-%EC%A0%95%EC%B1%85%EC%9E%90%EA%B8%88-4%EC%A1%B0-5500%EC%96%B5-1%EC%9B%94-4%EC%9D%BC-%EB%8C%80%EB%A6%AC%EB%8C%80%EC%B6%9C%EB%B6%80%ED%84%B0-%EC%A0%91%EC%88%98-dX46VrGd" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:28</span><span class="dedup-num">GN-223</span> 김해 착한가격업소 130곳, 짜장면 5,000원·짬뽕 7,000원·커트 10,000원 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EA%B9%80%ED%95%B4-%EC%B0%A9%ED%95%9C%EA%B0%80%EA%B2%A9%EC%97%85%EC%86%8C-130%EA%B3%B3-%EC%A7%9C%EC%9E%A5%EB%A9%B4-5000%EC%9B%90%EC%A7%AC%EB%BD%95-7000%EC%9B%90%EC%BB%A4%ED%8A%B8-10000%EC%9B%90-dJKNRVzj" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:29</span><span class="dedup-num">GN-256</span> 창원 구암1동 제3·4·8·20통장 모집, 1월 11일부터 사흘간 접수 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%B0%BD%EC%9B%90-%EA%B5%AC%EC%95%941%EB%8F%99-%EC%A0%9C34820%ED%86%B5%EC%9E%A5-%EB%AA%A8%EC%A7%91-1%EC%9B%94-11%EC%9D%BC%EB%B6%80%ED%84%B0-%EC%82%AC%ED%9D%98%EA%B0%84-%EC%A0%91%EC%88%98-dp9RGyej" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:29</span><span class="dedup-num">GN-245</span> 윗집 이불 빨래에 내려온 담뱃재, 올린 지 십 분 만이었습니다 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%9C%97%EC%A7%91-%EC%9D%B4%EB%B6%88-%EB%B9%A8%EB%9E%98%EC%97%90-%EB%82%B4%EB%A0%A4%EC%98%A8-%EB%8B%B4%EB%B1%83%EC%9E%AC-%EC%98%AC%EB%A6%B0-%EC%A7%80-%EC%8B%AD-%EB%B6%84-%EB%A7%8C%EC%9D%B4%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4-Pw8pxqvd" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:30</span><span class="dedup-num">GN-222</span> 의령 의병박물관·정암루 무료, 의령소바 9,000원·망개떡 겨울 나들이 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%9D%98%EB%A0%B9-%EC%9D%98%EB%B3%91%EB%B0%95%EB%AC%BC%EA%B4%80%EC%A0%95%EC%95%94%EB%A3%A8-%EB%AC%B4%EB%A3%8C-%EC%9D%98%EB%A0%B9%EC%86%8C%EB%B0%94-9000%EC%9B%90%EB%A7%9D%EA%B0%9C%EB%96%A1-%EA%B2%A8%EC%9A%B8-%EB%82%98%EB%93%A4%EC%9D%B4-Ae7w4myd" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:30</span><span class="dedup-num">GN-229</span> 삼십 년 산 이웃이 두고 간 비누 한 장, 대문마다 글씨가 새겨져 있었습니다 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%82%BC%EC%8B%AD-%EB%85%84-%EC%82%B0-%EC%9D%B4%EC%9B%83%EC%9D%B4-%EB%91%90%EA%B3%A0-%EA%B0%84-%EB%B9%84%EB%88%84-%ED%95%9C-%EC%9E%A5-%EB%8C%80%EB%AC%B8%EB%A7%88%EB%8B%A4-%EA%B8%80%EC%94%A8%EA%B0%80-%EC%83%88%EA%B2%A8%EC%A0%B8-%EC%9E%88%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4-dQ63Z4nj" target="_blank" rel="noopener">원글 보기</a></li>
+        <li><span class="dedup-t">14:31</span><span class="dedup-num">GN-237</span> 올겨울 최애 동네 길거리 간식 투표, 붕어빵 팥·슈크림·호떡·군고구마 <a href="https://cafe.daangn.com/gyeongnamsaengh/posts/%EC%98%AC%EA%B2%A8%EC%9A%B8-%EC%B5%9C%EC%95%A0-%EB%8F%99%EB%84%A4-%EA%B8%B8%EA%B1%B0%EB%A6%AC-%EA%B0%84%EC%8B%9D-%ED%88%AC%ED%91%9C-%EB%B6%95%EC%96%B4%EB%B9%B5-%ED%8C%A5%EC%8A%88%ED%81%AC%EB%A6%BC%ED%98%B8%EB%96%A1%EA%B5%B0%EA%B3%A0%EA%B5%AC%EB%A7%88-A4ov5R1j" target="_blank" rel="noopener">원글 보기</a></li>
+      </ul>
+    </details>
+  </div>
+  <div class="sched" id="sched">
+    <div class="sched-chips"><span class="sched-chip"><b>1차 저녁</b>19:15~19:51<em>4편</em></span><span class="sched-chip"><b>2차 저녁</b>20:04~20:41<em>4편</em></span><span class="sched-chip"><b>3차 밤</b>20:53~21:18<em>3편</em></span><span class="sched-chip"><b>4차 마무리</b>21:31~21:56<em>3편</em></span></div>
+    <div class="sched-note">한 탭에 10~15분 간격! 연타 금지 · 1차 저녁 → 2차 저녁 → 3차 밤 → 4차 마무리</div>
+  </div>
+  <div class="guide">
+    <b>크롬에서 바로 쓰세요!</b> 각 사진 아래 <b>사진 복사</b> 눌러 당근 글쓰기 창에서 <b>Ctrl+V</b> 하시면 바로 붙어요. <b>저장</b> 을 누르면 다운로드 폴더에 들어가고, 사진 위 <b>우클릭 → 이미지 복사</b> / 사진을 당근 탭으로 <b>드래그</b> 해도 됩니다.
+    <div style="margin-top:6px;"><b>12/31 중복 제거판 · 실측 18:45 기준 · 남은 14편 (제외된 기게시 14편) · 모바일 1문장 줄바꿈 · 빈 줄 유지(ㅤ) · 10~15분 간격! 연타 금지 · 정시 회피 · 다른 카페와 같은 시각 금지</b></div>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast">복사됐어요</div>
+
+
+<script>
+
+const DATA = {"t1":[{"key":"c1_1231_252","num":"GN-252","kind":"info","tag":"제야의종","board":"김해·양산","title":"김해 제야의 종 31일 밤 10시, 경전철 박물관역 막차 사상 1시 13분","body":"오늘 밤 10시부터 김해시민의 종 일원에서 2026 김해 제야의 종 타종식이 열립니다.\nㅤ\n행사는 내일 새벽 0시 30분까지 이어지고 제야음악회와 타종식, 소망지 달기 같은 부대행사가 함께 있습니다.\nㅤ\n시민 4,000여 명이 모일 것으로 예상되는 만큼 차를 가져가시면 주차가 어렵습니다.\nㅤ\n가야의 길 가야사거리에서 구봉초 삼거리 사이 50m 구간은 오늘 밤 9시부터 내일 새벽 1시까지 차량이 통제됩니다.\nㅤ\n귀가하실 분들을 위해 부산김해경전철이 연장 운행합니다.\nㅤ\n박물관역 기준 막차는 사상 방면이 내일 새벽 1시 13분, 가야대 방면이 1시 44분에 출발합니다.\nㅤ\n평소 막차보다 1시간 30분가량 늦춘 것입니다.\nㅤ\n다만 경전철을 타고 사상역에 닿으면 부산 도시철도 2호선 막차는 이미 떠났을 수 있으니 환승 계획을 미리 세워 주세요.\nㅤ\n김해는 오늘 낮부터 저녁 사이 비가 오고 밤에는 그칠 예정이라 밤 기온은 4도 안팎이겠습니다.\nㅤ\n야외 행사라 오래 서 계실 거라면 목도리와 핫팩, 따뜻한 물을 챙기시기 바랍니다.\nㅤ\n(출처: 김해시 보도자료·더경남뉴스(2026.12.28), 경남포스트(2026.12.29) · 기준일 2026.12.31)","comment":"김해 제야의 종은 김해시민의 종 앞에서 오늘 밤 10시에 시작합니다.\nㅤ\n차를 두고 대중교통을 이용하시는 편이 훨씬 편합니다.\nㅤ\n경전철 막차가 새벽 1시 넘어까지 다니니 올해는 시내에서 새해를 맞이해 보셔도 좋겠습니다.","images":[{"name":"GN-252_정보_김해제야의종_경전철연장막차.jpg","src":"images/GN-252_정보_김해제야의종_경전철연장막차.jpg"}],"c_line1":"김해 제야의 종 31일 밤 10시","c_line2":"경전철 막차 사상 1시 13분","c_foot":"가야의 길 21시~1시 통제","time":"19:15","memo":"권장 시각 19:15 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":"김해시 12/31 22:00~01/01 00:30 · 가야의 길 통제 21:00~01:00 · 경전철 박물관역 막차 01:13/01:44"},{"key":"c1_1229_28","num":"GN-228","kind":"info","tag":"연말","board":"진주·사천·서부","title":"사천 노을광장 제야타종 31일 밤 9시, 진주성 호국종각은 10시 45분","body":"12월 31일 밤, 사천과 진주에서도 제야의 종을 칩니다. 두 곳 모두 불꽃놀이와 나눔 행사가 함께 있습니다.\nㅤ\n사천시는 사천시청 노을광장에서 오후 9시부터 1월 1일 오전 0시 40분까지 '2026 사천시민대종 제야타종 행사'를 엽니다.\nㅤ\n레이저 쇼와 새해 선포 퍼포먼스, 제야타종이 있고 오후 9시부터 타로부스와 붕어빵·군고구마·어묵 먹거리 부스, 포토존이 운영됩니다. 타로는 밤 11시까지입니다.\nㅤ\n진주는 진주성 호국종각과 잔디광장 일원에서 밤 10시 45분부터 오전 0시 50분까지 '진주성 제야의 종 타종 행사'를 합니다.\nㅤ\n초청가수 공연, 소망 촛불, 불꽃놀이, 떡국 나눔이 있습니다.\nㅤ\n밤늦게 귀가하실 분들은 막차 시간과 행사장 주변 교통을 미리 확인하시는 게 좋습니다.\nㅤ\n이번 주 마감인 다른 혜택이나 공지 글도 함께 확인해 두시면 놓칠 일이 덜합니다.\nㅤ\n(출처: 사천시 공식 블로그(2026.12), 경상남도 제야의 종 안내(2026.12.24) · 기준일 2026.12.28)","comment":"사천은 밤 9시부터 부스가 열려 가족과 가기 좋습니다. 진주는 밤 10시 45분이니 시간 맞춰 가세요. 귀가할 때 막차 시간도 확인하시고요.","images":[{"name":"GN-228_정보_사천노을광장진주성호국종각_제야타종.jpg","src":"images/GN-228_정보_사천노을광장진주성호국종각_제야타종.jpg"}],"c_line1":"사천 노을광장·진주성 제야의 종","c_line2":"31일 밤 9시·10시 45분","c_foot":"사천시 055) 831-2114 · 진주시 055) 749-2114","time":"19:27","memo":"권장 시각 19:27 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":""},{"key":"c1_1229_20","num":"GN-220","kind":"info","tag":"연말","board":"창원·진해·마산","title":"마산 불종거리 새해맞이 타종식 31일 밤 10시…창원대종각은 11시 20분","body":"창원에서는 12월 31일 밤 두 곳에서 타종 행사가 열립니다. 마산과 창원 도심에서 각각 새해를 맞습니다.\nㅤ\n마산합포구 불종거리로(코아양과 앞)에서는 오후 10시부터 1월 1일 오전 0시 30분까지 '2026년 갈무리 및 2027년 새해맞이 타종식'이 열립니다.\nㅤ\n타종은 자정에 합니다.\nㅤ\n축하공연과 송년·신년 인사가 이어지고, 주관은 창동통합상가상인회입니다. 문의는 055) 222-3007입니다.\nㅤ\n창원대종각(창원중앙도서관 뒷산) 타종행사는 밤 11시 20분부터 오전 0시 30분까지입니다. 문화공연과 신년 메시지 발표, 타종식이 진행됩니다.\nㅤ\n불종거리 행사 때문에 31일 밤부터 1월 1일 새벽까지 시내버스 일부 노선이 임시 우회합니다. 대중교통을 이용하시거나 노선 안내를 미리 확인하시는 게 좋습니다.\nㅤ\n겨울 밤 야외 행사라 오래 서 계실 거라면 목도리와 핫팩을 챙겨 가세요.\nㅤ\n이번 주 마감인 다른 혜택이나 공지 글도 함께 확인해 두시면 놓칠 일이 덜합니다.","comment":"마산 불종거리에서 새해를 맞은 기억이 벌써 몇 해 전이네요. 올해는 집에서 TV로 볼까 합니다. 나가실 분들은 따뜻하게 입고 가세요.","images":[{"name":"GN-220_정보_마산불종거리새해맞이타종식_창원대종각.jpg","src":"images/GN-220_정보_마산불종거리새해맞이타종식_창원대종각.jpg"}],"c_line1":"마산 불종거리 새해맞이","c_line2":"31일 밤 10시~00시 30분","c_foot":"창동통합상가상인회 055) 222-3007","time":"19:39","memo":"권장 시각 19:39 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":""},{"key":"c1_1231_253","num":"GN-253","kind":"info","tag":"해맞이","board":"진주·사천·서부","title":"거창 감악산 해맞이 1월 1일 오전 6시, 일출 7시 38분·아침 영하 9도 강추위","body":"거창군이 내일 오전 6시부터 9시까지 감악산 정상 일원에서 제28회 감악산 해맞이 행사를 엽니다.\nㅤ\n감악산 풍물패 공연을 시작으로 기원제와 해맞이 의식, 소원 폭죽과 소원 박 터뜨리기, 떡국 시식회가 이어집니다.\nㅤ\n일출 예상 시각은 오전 7시 38분이고 입장료는 무료입니다.\nㅤ\n주관은 남상면청년회이고 문의는 055) 940-3420입니다.\nㅤ\n문제는 날씨입니다.\nㅤ\n기상청은 내일 아침 경남 기온이 영하 9도에서 영하 4도까지 떨어지고 바람도 강하게 불 것으로 봤습니다.\nㅤ\n오늘 낮부터 밤사이 비나 눈이 내린 뒤 밤새 기온이 급격히 떨어져 새벽 산길이 얼 수 있습니다.\nㅤ\n새벽 산행을 하실 거라면 손전등과 아이젠, 두꺼운 장갑을 챙기고 방한용품을 넉넉히 가져가세요.\nㅤ\n감악산 정상은 해발 952m라 바람을 그대로 맞는 곳입니다.\nㅤ\n해돋이 시각은 창원과 통영이 오전 7시 34분, 진주가 7시 36분이니 집 근처에서 보실 분들은 참고하세요.\nㅤ\n(출처: 거창군 보도자료·경남신문(2026.12.25), 부산지방기상청·국제신문(2026.12.30) · 기준일 2026.12.31)","comment":"감악산 해맞이는 떡국도 나눠 주고 행사가 알찹니다.\nㅤ\n다만 내일 아침이 영하 9도까지 내려가는 강추위라 무리한 산행은 삼가시는 게 좋겠습니다.\nㅤ\n집 근처에서 해돋이 보실 분들은 창원·통영 7시 34분, 진주 7시 36분에 맞춰 나가시면 됩니다.","images":[{"name":"GN-253_정보_거창감악산해맞이_강추위산행.jpg","src":"images/GN-253_정보_거창감악산해맞이_강추위산행.jpg"}],"c_line1":"거창 감악산 해맞이","c_line2":"1월 1일 6시~9시·일출 7시 38분","c_foot":"문의 055) 940-3420 · 무료","time":"19:51","memo":"권장 시각 19:51 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":"거창군 제28회 감악산 해맞이 1/1 06:00~09:00 · 일출 07:38 · 055) 940-3420 · 1/1 아침 경남 -9~-4도"}],"t2":[{"key":"c1_1229_25","num":"GN-225","kind":"info","tag":"해맞이","board":"거제·통영·중부","title":"의령 솥바위·함안군청 광장 1월 1일 해맞이, 떡국 나눔·소망등","body":"내일인 2027년 1월 1일 아침, 의령과 함안에서 해맞이 행사가 열립니다. 둘 다 무료이고 떡국을 나눠 주는 자리입니다.\nㅤ\n의령은 의령읍 정암리 430-86 솥바위 일원에서 오전 6시부터 '새해 부자 솥바위 해맞이 행사'를 엽니다. 해맞이와 소망등 달기, 떡국 나눔이 있습니다.\nㅤ\n주최는 새마을운동 의령군지회이고 문의는 의령읍사무소 055) 570-4333입니다.\nㅤ\n함안은 함안군청 광장에서 오전 7시부터 '정미년 해맞이 행사'를 합니다. 일출은 오전 7시 36분경, 군청 광장에서는 7시 55분경이라고 합니다.\nㅤ\n통일기원제와 북울림, 신년사, 풍물한마당, 충의탑 참배, 떡국 나눔이 이어집니다.\nㅤ\n새벽 기온이 영하로 떨어지니 장갑과 핫팩, 따뜻한 물을 꼭 챙기시고 주변 교통이 붐빌 수 있어 일찍 도착하시는 게 좋습니다.\nㅤ\n새해 첫날 다녀오실 만한 다른 명소나 공지 글도 함께 확인해 두시면 좋습니다.\nㅤ\n(출처: 의령군·함안군 공식 블로그(2026.12.22), 경남진 행사 안내 · 기준일 2026.12.28)","comment":"두 곳 다 떡국을 나눠 준다고 하니 새벽에 나가실 분들은 따뜻하게 입고 가세요. 주차는 미리 자리 잡아 두시는 게 좋습니다.","images":[{"name":"GN-225_정보_의령솥바위함안군청_1월1일해맞이떡국.jpg","src":"images/GN-225_정보_의령솥바위함안군청_1월1일해맞이떡국.jpg"}],"c_line1":"의령 솥바위·함안군청","c_line2":"1월 1일 해맞이·떡국 나눔","c_foot":"의령읍사무소 055) 570-4333","time":"20:04","memo":"권장 시각 20:04 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":""},{"key":"c1_1231_257","num":"GN-257","kind":"info","tag":"모집","board":"창원·진해·마산","title":"진해 충무동 주민자치센터 상반기 수강생 모집, 1월 15일까지","body":"창원시 진해구 충무동 주민자치센터가 2027년 상반기 프로그램 수강생을 모집합니다.\nㅤ\n접수 기간은 12월 30일부터 1월 15일까지입니다.\nㅤ\n운영 프로그램은 문인화, 캘리그라피, 서예, 난타, 라인댄스 오전반과 오후반, 야간 요가, 웃음치료, 풍물 등입니다.\nㅤ\n수강료는 75,000원이고 재료비는 따로입니다.\nㅤ\n상반기 과정은 2월부터 6월까지 이어집니다.\nㅤ\n라인댄스는 태평경로당 2층에서 화·목 오전 10시와 수·금 오후 2시에 합니다.\nㅤ\n요가는 월·수 저녁 7시, 웃음치료는 월·목 오후 시간에 하고 풍물은 화·목 오후 1시 30분에 합니다.\nㅤ\n정원은 강좌마다 12명에서 20명이고 자리가 차면 마감되니 미리 전화로 확인하는 편이 안전합니다.\nㅤ\n신청과 문의는 충무동 행정복지센터 055) 548-6214입니다.\nㅤ\n(출처: 창원특례시 충무동 주민자치센터 2027년 상반기 수강생 모집 공고(2026.12.30), 창원시 주민자치센터 운영프로그램 안내 · 기준일 2026.12.31)","comment":"충무동 주민자치센터 상반기 강좌가 1월 15일까지 접수한다고 합니다.\nㅤ\n수강료는 75,000원으로 같고 재료비만 따로 붙는다고 하네요.\nㅤ\n배우고 싶은 강좌가 있으시면 미리 전화로 자리 있는지 물어보세요.","images":[{"name":"GN-257_정보_충무동주민자치센터_상반기수강생.jpg","src":"images/GN-257_정보_충무동주민자치센터_상반기수강생.jpg"}],"c_line1":"충무동 주민자치센터","c_line2":"상반기 수강생 1월 15일까지","c_foot":"충무동 055) 548-6214","time":"20:16","memo":"권장 시각 20:16 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":"충무동 주민자치센터 2027년 상반기 수강생 모집(12/30~1/15) · 수강료 75,000원 · 055) 548-6214"},{"key":"c1_1229_38","num":"GN-238","kind":"share","tag":"댓글","board":"생활 썰·고민","title":"오늘 저녁 식탁엔 뭐 올라왔나요, 한 줄만 남겨 주세요","body":"해가 짧아서 저녁 준비가 부쩍 앞당겨지네요.\nㅤ\n오늘 저녁 식탁에 뭐가 올라왔는지 궁금해서 글을 올려 봅니다.\nㅤ\n메뉴 이름 하나만 적어 주셔도 좋습니다.\nㅤ\n'국 하나 끓였다'는 한 줄도 환영입니다.\nㅤ\n저는 늘 그렇듯 된장국에 계란말이, 김치였습니다.\nㅤ\n간단하게 먹는 날이 많아져서 그런지 남의 식탁이 궁금해지네요.\nㅤ\n뭐 해 드실지 고민되는 분들은 댓글을 훑어보고 하나 골라 가셔도 좋겠습니다.\nㅤ\n참 많이 모이면 저녁 반찬 놀이가 되겠습니다.\nㅤ\n(출처: 경남생활 혜택방 저녁 식탁 한 줄 나눔 글 · 2026.12.29)","comment":"저는 오늘 부대찌개 끓였습니다.\nㅤ\n아이가 와서 그런지 국을 넉넉하게 끓였네요.\nㅤ\n다들 한 줄씩만 남겨 주시면 내일 메뉴 고르기 편하겠습니다.","images":[{"name":"GN-238_참여_오늘저녁식탁한줄.jpg","src":"images/GN-238_참여_오늘저녁식탁한줄.jpg"}],"c_line1":"오늘 저녁 식탁엔","c_line2":"뭐 올라왔는지 한 줄만","c_foot":"메뉴 이름 하나면 충분합니다","time":"20:28","memo":"권장 시각 20:28 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":""},{"key":"c1_1230_249","num":"GN-249","kind":"share","tag":"투표","board":"생활 썰·고민","title":"새해 첫날 아침 뭐 드세요, 떡국·만둣국·갈비탕·팥죽 투표","body":"2027년 1월 1일 새해 첫날 아침상은 뭐로 차리실지 궁금합니다.\nㅤ\n떡국, 만둣국, 갈비탕, 팥죽 가운데 하나만 골라 주세요.\nㅤ\n당근 투표 기능으로 하나를 고르시면 결과가 바로 모입니다.\nㅤ\n댓글로 이유를 한 줄 붙여 주시면 더 좋습니다.\nㅤ\n저는 떡국입니다.\nㅤ\n흰떡을 도톰하게 썰어 사골 국물에 데쳐 먹는 게 새해 첫날의 제맛이더군요.\nㅤ\n갈비탕파도 만만치 않을 것 같아서 결과가 궁금해집니다.\nㅤ\n한 표만 눌러 주셔도 새해 첫날 메뉴 고르는 데 큰 도움이 됩니다.\nㅤ\n여러분의 새해 첫날 아침 메뉴, 지금 바로 투표해 주세요.\nㅤ\n(출처: 경남생활 혜택방 새해 아침 메뉴 투표 · 2026.12.30)","comment":"저는 떡국에 한 표 던집니다.\nㅤ\n새해 첫날 아침에 국물까지 싹 비우면 한 해가 든든하게 느껴지더군요.\nㅤ\n여러분은 어느 메뉴에 한 표인지 투표로 보여 주세요.","images":[{"name":"GN-249_투표_새해첫날아침_떡국만둣국갈비탕팥죽.jpg","src":"images/GN-249_투표_새해첫날아침_떡국만둣국갈비탕팥죽.jpg"}],"c_line1":"새해 첫날 아침 뭐 드세요","c_line2":"떡국·만둣국·갈비탕·팥죽","c_foot":"마음에 드는 것 하나만 투표해 주세요","time":"20:41","memo":"권장 시각 20:41 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":"게시할 때 당근 '투표' 기능을 켜고 보기 4개(떡국·만둣국·갈비탕·팥죽)를 넣어 주세요"}],"t3":[{"key":"c1_1230_246","num":"GN-246","kind":"hook","tag":"사연","board":"생활 썰·고민","title":"택시 기사님 '카드 안 돼요' 한마디에 1km를 걸어 들어왔습니다","body":"밤늦은 약속이 끝나고 택시를 잡아타고 집으로 가던 중이었습니다.\nㅤ\n목적지까지 1km쯤 남았을 때 기사님이 카드 단말기가 안 된다고 하셨습니다.\nㅤ\n주머니에는 현금이 몇 천 원뿐이었습니다.\nㅤ\n기사님은 여기서 내리셔야 할 것 같다고 하셨고, 저는 그 자리에서 내렸습니다.\nㅤ\n추운 밤에 1km를 걸어 들어오면서 정말 서운했습니다.\nㅤ\n카드 안 된다고 미리 말했어야 하는 건지, 제가 다른 교통편을 택했어야 하는 건지 생각이 많아졌습니다.\nㅤ\n여러분 같으면 어느 쪽이 맞다고 보시는지 궁금합니다.\nㅤ\n(출처: 경남생활 혜택방 택시 승차 사연 · 2026.12.30)","comment":"저는 택시를 타기 전에 카드 결제가 되는지 한 번 물어보는 편입니다.\nㅤ\n그래도 기사님이 미리 알려 주셨다면 1km를 걷지 않아도 됐을 텐데 마음이 쓰였겠어요.","images":[{"name":"GN-246_썰_택시카드안돼요_1km걸어서.jpg","src":"images/GN-246_썰_택시카드안돼요_1km걸어서.jpg"}],"c_line1":"택시 기사님 카드 안 돼요 한마디","c_line2":"1km를 걸어 들어왔습니다","c_foot":"미리 말했어야 · 다른 교통편 택했어야","time":"20:53","memo":"권장 시각 20:53 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":"판정 질문(카드 안 된다고 미리 말했어야 / 다른 교통편 택했어야)"},{"key":"c1_1230_248","num":"GN-248","kind":"romance","tag":"로맨스","board":"생활 썰·고민","title":"처방전을 기다리던 약국 의자, 옆에 앉은 분이 내 이름을 불러 주셨습니다","body":"병원 진료를 마치고 약국에서 처방전을 기다리던 날이었습니다.\nㅤ\n의자에 앉아 있으면 매달 같은 시간에 오시는 분이 옆자리에 앉곤 했습니다.\nㅤ\n인사 한 번 나눈 적 없이 눈빛만 마주치던 사이였습니다.\nㅤ\n그날 그분이 먼저 제 이름을 불러 주셨습니다.\nㅤ\n약사님이 부르시는데 못 들으신 것 같아서요라며 웃어 보이셨습니다.\nㅤ\n그 한마디에 오십 년 넘게 살면서도 얼굴이 화끈해졌습니다.\nㅤ\n그 뒤로는 약국 가는 날이 유난히 기다려졌습니다.\nㅤ\n용기를 내어 먼저 안부를 묻고, 함께 차 한 잔하자는 말도 꺼내 보았습니다.\nㅤ\n젊은 날의 설렘과 다를 것 없다는 걸 그 나이에 알게 되었습니다.\nㅤ\n(출처: 경남생활 혜택방 60대 로맨스 사연 · 2026.12.30)","comment":"약국에서 마주치던 분이 먼저 이름을 불러 주셨다니 그 순간이 오래 남았겠어요.\nㅤ\n나이 들어서도 설렘은 젊은 날과 다르지 않다는 말이 참 좋습니다.","images":[{"name":"GN-248_로맨스_약국의자_내이름불러준분.jpg","src":"images/GN-248_로맨스_약국의자_내이름불러준분.jpg"}],"c_line1":"약국 의자에서 들린 내 이름","c_line2":"매달 마주치던 분의 한마디","c_foot":"처방전 기다리던 약국 의자 · 60대 설렘","time":"21:06","memo":"권장 시각 21:06 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":"60대 설렘 · 선정적 표현 없음"},{"key":"c1_1229_24","num":"GN-224","kind":"hook","tag":"사연","board":"생활 썰·고민","title":"얼어붙은 계단에 아침마다 소금 뿌리던 이웃, 누가 놓았는지 아무도 몰랐습니다","body":"이웃분이 지나가듯 해 주신 말이 오래 남더라고요. 우리 아파트 뒤편에 혼자 사는 어머니가 계시는데, 어느 날 '이제 문밖을 못 나가겠다'고 하시더랍니다.\nㅤ\n겨우내 내린 눈으로 계단이 얼어붙어서였습니다. 그 얘기를 들은 이웃분이 다음 날부터 아침마다 계단에 염화칼슘을 뿌리기 시작했습니다.\nㅤ\n'누가 시켜서 하는 게 아니에요. 저희 어머니 생각이 나서 그럽니다.'\nㅤ\n그 한마디에 부끄러웠습니다.\nㅤ\n저는 그 계단을 오 년을 걸어 다니면서 한 번도 쳐다보지 않았으니까요.\nㅤ\n지금은 그 계단 앞에 작은 삽과 소금통이 놓여 있습니다. 누가 놓았는지는 아무도 말하지 않지만, 겨울이면 꼭 채워져 있습니다.\nㅤ\n우리 동네가 이렇게 조용히 서로를 돌보는 사람들로 이루어져 있구나 싶어 마음이 따뜻해졌습니다.","comment":"저는 오늘 삽 하나 들고 나가 볼까 합니다.\nㅤ\n계단 있는 분들은 미끄럼 조심하세요.\nㅤ\n작은 일이지만 따라 해 보시면 좋겠습니다.\nㅤ\n저희 단지에도 소금통 하나 놓아 두려고요.","images":[{"name":"GN-224_썰_얼어붙은계단_소금뿌리던이웃.jpg","src":"images/GN-224_썰_얼어붙은계단_소금뿌리던이웃.jpg"}],"c_line1":"얼어붙은 계단에 소금 뿌리던","c_line2":"그 사람 이름은 아무도 몰랐습니다","c_foot":"","time":"21:18","memo":"권장 시각 21:18 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":""}],"t4":[{"key":"c1_1229_21","num":"GN-221","kind":"hook","tag":"사연","board":"생활 썰·고민","title":"자식 셋이 매달 보낸 십만 원, 어머니가 십 년 모아 손주 넷에 똑같이","body":"어젯밤 읽다가 마음이 묵직해져서 적어 봅니다. 여든여덟이신 어머니가 자식 셋에게 매달 십만 원씩 받아 왔다고 합니다.\nㅤ\n용돈이라며 받은 돈을 한 푼도 안 쓰고 통장에 모아 두셨더랍니다. 십 년이 넘으니 천이백만 원이 훌쩍 넘었지요.\nㅤ\n연말에 그 돈을 손주 넷에게 똑같이 나눠 주시겠다고 하셨습니다. 대학생 손주도 있고 초등학생 손주도 있는데 말입니다.\nㅤ\n큰아들이 '저는 형편이 낫다고 했는데' 하자, 어머니가 '내가 너희한테 받은 건 똑같은데 나눠 주는 것도 똑같아야지'라고 하셨답니다.\nㅤ\n형편대로 하면 더 좋았을 텐데, 어머니 나름의 공평은 그게 아니었나 봅니다.\nㅤ\n우리 집은 과연 어떨까 싶어 한참 생각이 많아졌습니다.","comment":"우리 형제는 둘인데 부모님 용돈을 늘 똑같이 드리고 있습니다. 기준은 집집마다 다르겠지요. 어머니 마음 헤아려 보는 저녁이었습니다.","images":[{"name":"GN-221_썰_어머니용돈십년모아_손주넷똑같이.jpg","src":"images/GN-221_썰_어머니용돈십년모아_손주넷똑같이.jpg"}],"c_line1":"자식 셋이 매달 보낸 십만 원","c_line2":"어머니가 손주 넷에 똑같이","c_foot":"","time":"21:31","memo":"권장 시각 21:31 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":""},{"key":"c1_1230_250","num":"GN-250","kind":"share","tag":"참여","board":"생활 썰·고민","title":"2026년 가장 고마웠던 사람 한 명만 여기 적어 주세요","body":"한 해가 저물어 가니 마음에 남는 사람이 하나씩 떠오르실 겁니다.\nㅤ\n2026년 가장 고마웠던 사람 한 명만 여기 적어 주세요.\nㅤ\n이름 대신 우리 딸, 옆집 아주머니처럼 적어 주셔도 좋습니다.\nㅤ\n가능하면 댓글보다 새 글로 따로 남겨 주시면 더 좋습니다.\nㅤ\n새 글로 남겨 주시면 4점, 회원님이 처음 쓰는 글에는 10점이 붙습니다.\nㅤ\n사진 한 장과 함께 올려 주시면 그 사람에게 제가 하트와 첫 댓글을 꼭 달아 드리겠습니다.\nㅤ\n사람 얼굴이나 집 주소처럼 알려 주기 싫은 부분은 꼭 빼고 올려 주세요.\nㅤ\n저는 아침마다 문 앞에 약 봉투를 걸어 두고 가시는 동네 약사님입니다.\nㅤ\n올해도 고맙다는 말을 못 했는데 이 글을 빌려 한 번 남겨 봅니다.\nㅤ\n여러분의 2026년에도 그런 사람이 한 명쯤 있으실 겁니다.\nㅤ\n고마운 사람 이야기, 새 글로 한 번 남겨 주세요.\nㅤ\n(출처: 경남생활 혜택방 연말 고마운 사람 나눔 · 2026.12.30)","comment":"저는 올해 고마웠던 분으로 동네 약사님을 꼽았습니다.\nㅤ\n새 글로 따로 올려 주시면 제가 하트를 꼭 누르고 첫 댓글도 달아 드리겠습니다.","images":[{"name":"GN-250_참여_2026가장고마웠던사람_한명.jpg","src":"images/GN-250_참여_2026가장고마웠던사람_한명.jpg"}],"c_line1":"2026년 가장 고마웠던 사람","c_line2":"한 명만 여기 적어 주세요","c_foot":"댓글보다 새 글에 사진과 함께 남겨 주세요","time":"21:43","memo":"권장 시각 21:43 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":"새 글 4점·회원 첫 글 10점 유도 · 얼굴·주소 제외 안내"},{"key":"c1_1230_247","num":"GN-247","kind":"quote","tag":"감동글","board":"생활 썰·고민","title":"한 해의 마지막 밤, 수고했다고 나에게 한 잔 따라 주는 마음","body":"한 해의 마지막 밤이 다가오면 괜히 마음이 차분해집니다.\nㅤ\n누군가는 성과를 세어 보고, 누군가는 아쉬운 일을 떠올립니다.\nㅤ\n그런데 올해는 그 전에 나에게 한 잔 따라 주고 싶습니다.\nㅤ\n한 해 동안 수고했다고 말해 주는 잔입니다.\nㅤ\n잘해낸 일보다 버텨 낸 날이 더 많았던 한 해였습니다.\nㅤ\n아침에 일어나 하루를 시작한 것만으로도 충분히 애쓴 날들이었습니다.\nㅤ\n마지막 밤에는 남은 일을 접어 두고 따뜻한 차 한 잔이나 소주 한 잔을 나에게 건네 보시면 좋겠습니다.\nㅤ\n새해에는 더 잘하자는 다짐보다 올해의 나를 한 번 안아 주는 마음부터 가져 보시면 좋겠습니다.\nㅤ\n한 해의 마지막 밤, 모두 고생 많으셨습니다.\nㅤ\n(출처: 경남생활 혜택방 연말 감동 글귀 · 2026.12.30)","comment":"한 해 마지막 밤에는 저도 잔을 하나 따라 놓고 올해의 나에게 고맙다고 말해 보려고 합니다.\nㅤ\n올 한 해 가장 수고한 일이 무엇인지 한 줄씩 떠올려 보시면 좋겠습니다.","images":[{"name":"GN-247_글귀_한해마지막밤_나에게한잔.jpg","src":"images/GN-247_글귀_한해마지막밤_나에게한잔.jpg"}],"c_line1":"한 해의 마지막 밤","c_line2":"수고했다고 나에게 한 잔","c_foot":"2026년 마지막 밤 · 12월 31일","time":"21:56","memo":"권장 시각 21:56 · 10~15분 간격 · 정시·30분 회피 · 다른 카페와 같은 시각 금지","note":"12월 31일 저녁~밤 게시 추천"}]};
+
+const KIND_LABEL = {"info": "정보", "hook": "후킹 썰", "quote": "감동 글귀", "romance": "로맨스", "trip": "여행·맛집", "share": "참여"};
+const TAB_ALIAS = {};
+let curTab = localStorage.getItem('c1_1231d_828a56f13999_tab') || 't1';
+const tabFromUrl = () => { let k = new URLSearchParams(location.search).get('tab') || ''; if (!k && location.hash.length > 1) { try { k = decodeURIComponent(location.hash.slice(1)); } catch (e) { k = location.hash.slice(1); } } if (TAB_ALIAS[k]) k = TAB_ALIAS[k]; return DATA[k] ? k : ''; };
+if (tabFromUrl()) curTab = tabFromUrl();
+if (!DATA[curTab]) curTab = 't1';
+const listEl = document.getElementById('list');
+const toastEl = document.getElementById('toast');
+const hideDoneEl = document.getElementById('hideDone');
+hideDoneEl.checked = localStorage.getItem('c1_1231d_828a56f13999_hide') === '1';
+let toastTimer = null;
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+function isDone(k) { return localStorage.getItem('c1_1231d_828a56f13999_done_' + k) === '1'; }
+function setDone(k, v) {
+  if (v) localStorage.setItem('c1_1231d_828a56f13999_done_' + k, '1');
+  else localStorage.removeItem('c1_1231d_828a56f13999_done_' + k);
+}
+function copyText(ta, label) {
+  ta.focus(); ta.select();
+  try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+  const done = () => toast(label + ' 복사됐어요 · Ctrl+V');
+  const fallback = () => {
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    toast(ok ? label + ' 복사됐어요 · Ctrl+V' : label + ' 선택됨 · Ctrl+C 해 주세요');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+function execCopyImg(imgEl) {
+  try {
+    const box = document.createElement('div');
+    box.contentEditable = 'true';
+    box.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    const t = document.createElement('img');
+    t.src = imgEl.currentSrc || imgEl.src;
+    box.appendChild(t);
+    document.body.appendChild(box);
+    const sel = window.getSelection();
+    const r = document.createRange();
+    r.selectNode(t);
+    sel.removeAllRanges();
+    sel.addRange(r);
+    const ok = document.execCommand('copy');
+    sel.removeAllRanges();
+    document.body.removeChild(box);
+    return ok;
+  } catch (e) { return false; }
+}
+function copyImage(imgEl) {
+  const FAIL = '사진 위 우클릭 → 이미지 복사 해 주세요';
+  const fallback = () => {
+    toast(execCopyImg(imgEl) ? '사진 복사됐어요 · 당근에서 Ctrl+V!' : FAIL);
+  };
+  if (!imgEl.complete || !imgEl.naturalWidth) {
+    toast('사진을 아직 불러오는 중이에요 · 잠깐 뒤 다시 눌러 주세요');
+    return;
+  }
+  try {
+    const c = document.createElement('canvas');
+    c.width = imgEl.naturalWidth;
+    c.height = imgEl.naturalHeight;
+    c.getContext('2d').drawImage(imgEl, 0, 0);
+    if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
+      c.toBlob((blob) => {
+        if (!blob) { fallback(); return; }
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(() => {
+          toast('사진 복사됐어요 · 당근에서 Ctrl+V!');
+        }).catch(fallback);
+      }, 'image/png');
+    } else {
+      fallback();
+    }
+  } catch (e) {
+    fallback();
+  }
+}
+function autoH(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight + 4, 420) + 'px';
+}
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === curTab));
+  const items = DATA[curTab];
+  let d = 0; items.forEach(p => { if (isDone(p.key)) d++; });
+  document.getElementById('doneCnt').textContent = String(d);
+  document.getElementById('totCnt').textContent = String(items.length);
+
+  const shown = hideDoneEl.checked ? items.filter(p => !isDone(p.key)) : items;
+  listEl.innerHTML = '';
+  if (!shown.length) {
+    listEl.innerHTML = '<div class="empty">이 탭은 다 올렸어요!</div>';
+    return;
+  }
+  shown.forEach(p => {
+    const done = isDone(p.key);
+    const card = document.createElement('article');
+    card.className = 'card' + (done ? ' done' : '');
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    const info = document.createElement('div');
+    const kindLbl = KIND_LABEL[p.kind] || p.kind;
+    const kindTagHtml = '<span class="tag kind k-' + p.kind + '">' + kindLbl + '</span>';
+    const tagHtml = (kindLbl === p.tag) ? '' : '<span class="tag">' + p.tag + '</span>';
+    info.innerHTML = '<div class="meta"><span class="time-badge">' + (p.time || '') + '</span><span class="num">#' + p.num + '</span>' + kindTagHtml + tagHtml + '<span class="brd">' + p.board + '</span></div>';
+    const h2 = document.createElement('h2'); h2.className = 'card-title'; h2.textContent = p.title;
+    info.appendChild(h2);
+    if (p.memo) { const memoEl = document.createElement('div'); memoEl.className = 'memo'; memoEl.textContent = p.memo; info.appendChild(memoEl); }
+    if (p.note) { const noteEl = document.createElement('div'); noteEl.className = 'note-line'; noteEl.textContent = '메모: ' + p.note; info.appendChild(noteEl); }
+
+    const dbtn = document.createElement('button');
+    dbtn.className = 'done-btn';
+    dbtn.type = 'button';
+    dbtn.textContent = done ? '✓ 올림' : '올림 표시';
+    const toggle = (e) => {
+      if (e) e.stopPropagation();
+      const now = !isDone(p.key);
+      setDone(p.key, now);
+      toast(now ? '#' + p.num + ' 올림 표시했어요' : '#' + p.num + ' 표시 풀었어요');
+      render();
+    };
+    dbtn.addEventListener('click', toggle);
+    head.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      if (card.classList.contains('done')) card.classList.remove('done');
+      else card.classList.add('done');
+      card.querySelectorAll('textarea').forEach(autoH);
+    });
+    head.append(info, dbtn);
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const imgCol = document.createElement('div');
+    imgCol.className = 'img-col';
+    p.images.forEach(imObj => {
+      const box = document.createElement('div'); box.className = 'img-box';
+      const im = document.createElement('img');
+      im.src = imObj.src;
+      im.alt = p.title;
+      im.draggable = true;
+      im.crossOrigin = 'anonymous';
+      im.decoding = 'async';
+      im.addEventListener('error', () => {
+        const h = document.createElement('div');
+        h.className = 'img-hint';
+        h.textContent = '사진을 불러오지 못했어요 · 새로고침 해 주세요';
+        imgCol.appendChild(h);
+      });
+      const acts = document.createElement('div'); acts.className = 'img-actions';
+      const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn primary full'; cb.textContent = '사진 복사';
+      cb.addEventListener('click', () => copyImage(im));
+      const save = document.createElement('a');
+      save.className = 'btn link';
+      save.href = imObj.src;
+      save.download = imObj.name;
+      save.textContent = '저장';
+      save.addEventListener('click', () => { toast('다운로드 폴더에 저장됐어요'); });
+      acts.append(cb, save);
+      box.append(im, acts);
+      imgCol.appendChild(box);
+      const hint = document.createElement('div'); hint.className = 'img-hint';
+      hint.textContent = imObj.name + ' (우클릭 복사·드래그 가능)';
+      imgCol.appendChild(hint);
+    });
+
+    const fields = document.createElement('div'); fields.className = 'fields';
+    const mk = (lbl, val, primary, rows) => {
+      const f = document.createElement('div'); f.className = 'field';
+      const fh = document.createElement('div'); fh.className = 'field-head';
+      const fl = document.createElement('span'); fl.className = 'field-label'; fl.textContent = lbl;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (primary ? ' primary' : ''); b.textContent = '복사';
+      const ta = document.createElement('textarea'); ta.className = 'copy-ta'; ta.readOnly = true; ta.rows = rows; ta.value = val;
+      b.addEventListener('click', () => copyText(ta, lbl));
+      fh.append(fl, b); f.append(fh, ta); fields.appendChild(f);
+      return ta;
+    };
+    const t1 = mk('게시판', p.board, false, 1);
+    const t2 = mk('제목', p.title, false, 2);
+    const t3 = mk('본문', p.body, true, 6);
+    const t4 = mk('첫 댓글', p.comment, false, 3);
+
+    body.append(imgCol, fields);
+    card.append(head, body);
+    listEl.appendChild(card);
+    requestAnimationFrame(() => { autoH(t1); autoH(t2); autoH(t3); autoH(t4); });
+  });
+}
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    curTab = t.dataset.tab;
+    localStorage.setItem('c1_1231d_828a56f13999_tab', curTab);
+    window.scrollTo(0, 0);
+    render();
+  });
+});
+hideDoneEl.addEventListener('change', () => {
+  localStorage.setItem('c1_1231d_828a56f13999_hide', hideDoneEl.checked ? '1' : '0');
+  render();
+});
+window.addEventListener('hashchange', () => { const k = tabFromUrl(); if (k) { curTab = k; window.scrollTo(0, 0); render(); } });
+render();
+
+</script>
+</body>
+</html>
