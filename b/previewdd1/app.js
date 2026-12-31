@@ -383,6 +383,7 @@
 
     var li = el('div', 'loadInfo');
     li.id = 'loadInfo';
+    ui.loadInfo = li;
     top.appendChild(li);
     app.appendChild(top);
 
