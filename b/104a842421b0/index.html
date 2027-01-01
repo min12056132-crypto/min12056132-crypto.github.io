@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>4070 건강한 인생 수다방 1/2 분리 보드 (그린 에디션)</title>
+<style>
+:root {
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --line: #E5E7EB;
+  --text: #111827;
+  --muted: #6B7280;
+  --key: #111827;
+  --on-key: #FFFFFF;
+  --orange: #FF6F0F;
+  --green: #16A34A;
+  --green-bg: #DCFCE7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.48;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.top-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+.badge { font-size: 12px; font-weight: 700; color: var(--orange); background: #FFF1E6; padding: 3px 9px; border-radius: 999px; }
+.progress { font-size: 13px; font-weight: 700; color: var(--muted); }
+.progress strong { color: var(--green); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tab {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab.active { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.chk-hide {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+.wrap { max-width: 980px; margin: 14px auto 60px; padding: 0 16px; }
+.guide {
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #9A3412;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.list { display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.card.done { opacity: 0.55; }
+.card.done .card-body { display: none; }
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+.meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.num { font-size: 12px; font-weight: 800; color: var(--muted); }
+.tag { font-size: 11.5px; font-weight: 700; background: var(--fill); padding: 2px 8px; border-radius: 999px; }
+.brd { font-size: 12px; font-weight: 700; color: var(--orange); }
+.card-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.done-btn {
+  min-width: 78px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid #D1D5DB;
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.card.done .done-btn { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.card-body { margin-top: 14px; display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .card-body { grid-template-columns: 1fr; } }
+.img-col { display: flex; flex-direction: column; gap: 8px; }
+.img-box { background: var(--fill); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.img-box img { display: block; width: 100%; height: auto; cursor: grab; }
+.img-actions { display: flex; gap: 6px; padding: 8px; background: var(--fill); }
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.btn.full { flex: 1; }
+.img-hint { font-size: 11.5px; color: var(--muted); text-align: center; }
+.fields { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.field {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.field-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+.field ta, textarea.copy-ta {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.52;
+  resize: vertical;
+  outline: none;
+  padding: 0;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--key);
+  color: #FFFFFF;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s, transform .15s;
+  z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.empty { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 15px; }
+
+.btn.link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.img-box img { -webkit-user-drag: element; }
+.note { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 2px; }
+
+.tag.kind.k-info { background: #DCFCE7; color: #166534; }
+.tag.kind.k-hook { background: #FFE4E6; color: #BE123C; }
+.tag.kind.k-quote { background: #FEF3C7; color: #92400E; }
+.tag.kind.k-romance { background: #FCE7F3; color: #9D174D; }
+.tag.kind.k-trip { background: #CCFBF1; color: #0F766E; }
+
+:root { --bg:#F8F3E8; --card:#FFFDF7; --fill:#F3EFE2; --line:#E3DAC6; --text:#26302A; --muted:#67756B; --key:#15803D; --on-key:#FFFFFF; --orange:#15803D; --green:#15803D; --green-bg:#DCFCE7; }
+body { background: var(--bg); }
+.top { background: rgba(248,243,232,0.96); }
+h1, .card-title { font-family: "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", serif; }
+.badge { color:#166534; background:#DCFCE7; }
+.guide { background:#F0FDF4; border-color:#BBF7D0; color:#14532D; }
+.brd { color:#15803D; }
+.tag.kind.k-share { background:#DCFCE7; color:#166534; }
+.memo { display:inline-block; margin-top:6px; font-size:12.5px; font-weight:700; color:#14532D; background:#DCFCE7; border:1px solid #BBF7D0; border-radius:8px; padding:4px 9px; }
+.note-line { margin-top:4px; font-size:12px; color:#67756B; }
+.switch-banner { background:#14532D; color:#FFFFFF; }
+
+.sched { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+.sched-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.sched-chip { font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--fill); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; white-space: nowrap; }
+.sched-chip b { color: var(--key); font-weight: 800; margin-right: 4px; }
+.sched-chip em { font-style: normal; font-weight: 800; color: var(--text); margin-left: 4px; }
+.sched-note { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--key); }
+.time-badge { display: inline-block; font-size: 15px; font-weight: 800; color: var(--on-key); background: var(--key); border-radius: 8px; padding: 2px 9px; letter-spacing: 0.02em; }
+.switch-banner { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; text-align: center; }
+.tag.kind.k-humor { background:#FEF3C7; color:#92400E; }
+.tag.kind.k-moving { background:#FFE4E6; color:#BE123C; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h1>4070 건강한 인생 수다방 1/2 분리 보드 (그린 에디션)</h1>
+        <span class="badge">그린 에디션 · 1/2 17편 · 아침 6·오후 6·저녁 5 · 첫 댓글 없음</span>
+      </div>
+      <div class="progress">이 탭 올림 <strong id="doneCnt">0</strong> / <span id="totCnt">0</span></div>
+    </div>
+    <div class="switch-banner" id="switchBanner">1/2 새 보드 · 첫 댓글 없음 · 본문 끝 질문 1줄</div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="t1">아침 · 6편</button>
+      <button class="tab" data-tab="t2">오후 · 6편</button>
+      <button class="tab" data-tab="t3">저녁 · 5편</button>
+      <label class="chk-hide"><input type="checkbox" id="hideDone"> 올린 글 숨기기</label>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sched" id="sched">
+    <div class="sched-chips"><span class="sched-chip"><b>아침</b>09:18~11:11<em>6편</em></span><span class="sched-chip"><b>오후</b>13:20~15:19<em>6편</em></span><span class="sched-chip"><b>저녁</b>18:23~20:14<em>5편</em></span></div>
+    <div class="sched-note">한 탭 안 10~25분 간격! 연타 금지 · t1 아침 → t2 오후 → t3 저녁</div>
+  </div>
+  <div class="guide">
+    <b>4단계만 순서대로 따라 하세요.</b> ① 게시판명 복사 → ② 제목 복사 → ③ 사진 복사(또는 저장) → ④ 본문 복사 → 다 올리면 <b>올림 체크</b>. 사진은 <b>사진 복사</b> 후 당근 글쓰기 창에서 <b>Ctrl+V</b>, 또는 사진 위 <b>우클릭 → 이미지 복사</b> / 사진을 당근 탭으로 <b>드래그</b> 해도 됩니다. 첫 댓글은 달지 않습니다. 본문 마지막 줄 질문 하나로 끝냅니다.
+    <div style="margin-top:6px;"><b>1/2 분리 보드 · 17편(아침 6·오후 6·저녁 5) · 모바일 1문장 줄바꿈 · 빈 줄 유지(ㅤ) · 회차 안 20~24분 간격 · 정시 회피 · 다른 카페와 같은 분 금지 · 첫 댓글 없음, 본문 끝 질문 1줄</b></div>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast">복사됐어요</div>
+
+
+<script>
+
+const DATA = {"t1":[{"key":"c2_0102_108","num":"H-108","kind":"info","tag":"기차표","board":"오늘의 건강·생활정보","title":"설 열차표 7·8일 65세 이상 사전예매, 일반은 11일부터 사흘","body":"설 연휴는 2월 5일부터 9일까지 닷새입니다.\nㅤ\n코레일이 설 기차표 예매 일정을 내놨습니다.\nㅤ\n먼저 교통약자인 65세 이상 경로회원과 장애인, 유공자, 임산부는 1월 7일과 8일 이틀간 예매합니다.\nㅤ\n시간은 양일 모두 오전 9시부터 오후 3시까지입니다.\nㅤ\n7일에는 호남·전라·중앙·강릉·중부내륙 등 노선을, 8일에는 경부·경전·동해선을 예매합니다.\nㅤ\n일반 승객은 1월 11일부터 13일까지 사흘간 오전 7시부터 오후 1시까지 예매합니다.\nㅤ\n11일에는 호남·전라·중앙·강릉·중부내륙 KTX, 12일에는 경부·경전·동해선 KTX, 13일에는 ITX와 무궁화 등입니다.\nㅤ\n예매한 표의 결제는 1월 14일 0시부터 시작합니다.\nㅤ\n예매는 코레일+ 앱이나 홈페이지의 명절 전용 페이지에서 하며 철도 회원 가입이 필요합니다.\nㅤ\n전화 예매는 1544-8545로 하시면 됩니다.\nㅤ\n(출처: 코레일 보도자료(2026.12.30) · 기준일 2027.1.2)\nㅤ\n이번 설에 고향이나 자녀 집에 기차로 가실 계획이신지, 한 줄 남겨 주세요.","images":[{"name":"H-108_정보_설열차표_65세이상7일8일사전예매.jpg","src":"images/H-108_정보_설열차표_65세이상7일8일사전예매.jpg"}],"time":"09:18","memo":"권장 시각 09:18 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"코레일 보도자료(2026.12.30) · 설 연휴 2/5~9 · 교통약자(65세 이상 경로회원·장애인·유공자·임산부) 1/7~8 09:00~15:00(7일 호남·전라·중앙·강릉·중부내륙 등, 8일 경부·경전·동해선) · 일반 1/11~13 07:00~13:00(11일 호남·전라·중앙·강릉·중부내륙 KTX, 12일 경부·경전·동해선 KTX, 13일 ITX·무궁화 등) · 결제 1/14 0시부터(사전 1/20·일반 1/17까지) · 코레일+·홈페이지 명절 전용 페이지 · 전화예매 1544-8545"},{"key":"c2_0102_117","num":"H-117","kind":"info","tag":"날씨","board":"오늘의 건강·생활정보","title":"주말 아침 영하 6도까지 내려가요, 미세먼지는 좋고 눈발이 날릴 수 있어요","body":"오늘 1월 2일 토요일, 경남 김해 아침 기온이 영하 6도까지 내려갔습니다.\nㅤ\n낮에는 기온이 조금 올라 최고 2도까지 가겠습니다.\nㅤ\n다만 눈발이 날릴 수 있어 강수확률은 45%로 나와 있습니다.\nㅤ\n낮에는 구름이 조금 있는 정도이고 바람은 서쪽에서 시간당 10~15킬로미터로 붑니다.\nㅤ\n미세먼지는 좋음입니다.\nㅤ\n장유동 측정소 기준 미세먼지와 초미세먼지 모두 좋음 수치입니다.\nㅤ\n아침에 밖에 나가실 때는 모자와 장갑, 목도리를 꼭 챙기세요.\nㅤ\n따뜻한 물 한 잔을 먼저 드시고 집을 나서면 몸이 덜 춥습니다.\nㅤ\n눈발이 날릴 수 있으니 길이 미끄러운 곳에서는 보폭을 조금 줄여 걸으세요.\nㅤ\n바람이 차서 체감온도는 기온보다 더 낮게 느껴질 수 있습니다.\nㅤ\n아침에 혈압이 높으신 분은 집에서 혈압부터 재 보시고 무리한 아침 운동은 피하시는 게 좋습니다.\nㅤ\n(출처: Apple Weather·AirKorea 장유동 측정소(2027.1.2 05:00) · 기준일 2027.1.2)\nㅤ\n오늘 외출하실 땐 어떤 옷을 챙겨 입으실지, 한 줄 남겨 주세요.","images":[{"name":"H-117_정보_주말날씨_영하6도_눈발가능_미세먼지좋음.jpg","src":"images/H-117_정보_주말날씨_영하6도_눈발가능_미세먼지좋음.jpg"}],"time":"09:41","memo":"권장 시각 09:41 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"weather '35.1892, 128.7934' --date 2027-01-02 (05:43 조회): 아침 최저 -6도·낮 최고 2도 · Flurries(눈발 가능), 강수확률 45%, 낮 구름조금 · 바람 서쪽 10~15km/h · AirKorea 장유동 05:00 관측 PM10 11·PM2.5 11 좋음(1h·24h 모두) · 출처 Apple Weather·AirKorea(외부 URL 금지라 링크 생략) · plan 원안(-5도·강수 0%)에서 최신 예보로 정정"},{"key":"c2_0102_105","num":"H-105","kind":"info","tag":"건강교실","board":"운동·골프·파크골프·등산·용품","title":"밀양시 건강채움센터 2027년 1기 운동프로그램 모집, 지역주민 누구나 무료","body":"밀양시 보건소가 12월 29일 2027년 1기 건강채움센터 운동프로그램 참여자 모집을 공지했습니다.\nㅤ\n건강채움센터는 지역주민이면 누구나 무료로 이용하는 운동·건강관리 공간입니다.\nㅤ\n운영시간은 평일 오전 9시부터 오후 6시까지이고 점심시간 12시부터 1시까지는 쉽니다.\nㅤ\n체성분 측정은 예약 없이 언제든 할 수 있습니다.\nㅤ\n체력진단은 기초체력 측정과 운동처방까지 60분 정도 걸려 방문이나 전화 055) 359-7056으로 미리 예약해야 합니다.\nㅤ\n체력단련실은 기구 사용법과 스트레칭 교육을 먼저 받은 뒤 이용할 수 있고 예약 번호는 055) 359-6111입니다.\nㅤ\n건강증진 프로그램은 밸런스 강화운동, 소도구 근력운동, 파워 순환운동, 웰빙 댄스, 실버댄스, 컨디션 근력운동 등이 있습니다.\nㅤ\n준비물은 실내용 운동화와 간편한 옷이면 됩니다.\nㅤ\n이번 1기 모집의 자세한 기간과 인원은 보건소 새소식 공지에서 확인하거나 건강생활지원담당 055) 359-7056으로 물어보시면 됩니다.\nㅤ\n보건소 위치는 밀양시 삼문중앙로 41입니다.\nㅤ\n(출처: 밀양시 보건소 홈페이지·건강채움센터 안내(2026.12.29) · 기준일 2027.1.2)\nㅤ\n새해에 운동 한 가지 시작하려고 하시는 분, 어떤 운동을 생각 중인지 한 줄 남겨 주세요.","images":[{"name":"H-105_정보_밀양건강채움센터_무료운동프로그램.jpg","src":"images/H-105_정보_밀양건강채움센터_무료운동프로그램.jpg"}],"time":"10:03","memo":"권장 시각 10:03 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"이월(1/1 미게시 H-105 보드 원문, 기준일만 1.2로 갱신) · 배경 boards_0101_bg/h105.png 재사용 · 밀양시 보건소 2026.12.29 '2027년 1기 건강채움센터 운동프로그램 참여자 모집' · 무료 · 평일 09~18시(점심 12~13시 제외) · 체성분 상시 · 체력진단 60분 예약 055) 359-7056 · 체력단련실 055) 359-6111 · 세부 모집기간은 공지·전화 확인"},{"key":"c2_0102_123","num":"H-123","kind":"humor","tag":"유머","board":"웃음·유머·공감짤","title":"새해 다이어트 결심, 점심 메뉴 고르다 저녁에 접었습니다","body":"새해 다이어트를 결심하고 점심 메뉴를 고르기 시작했습니다.\nㅤ\n닭가슴살 샐러드를 먹겠다고 다짐하며 냉장고 문을 열었습니다.\nㅤ\n그런데 어제 남은 김치찌개와 밥이 눈에 들어왔습니다.\nㅤ\n닭가슴살은 아직 얼어 있어서 해동하려면 시간이 걸린다고 합니다.\nㅤ\n그래서 점심은 김치찌개로 정했습니다.\nㅤ\n저녁은 가볍게 먹기로 하고 메뉴를 다시 골랐습니다.\nㅤ\n그런데 저녁에 남편이 부대찌개를 끓이자고 합니다.\nㅤ\n결국 오늘 하루도 다이어트는 내일로 미뤘습니다.\nㅤ\n점심때 번복하고 저녁에 또 접었으니 접은 횟수만 두 번입니다.\nㅤ\n올해 다이어트는 언제쯤 진짜로 시작될지 모르겠습니다.\nㅤ\n남편은 부대찌개 국물까지 다 먹고 나서 내일부터 같이 하자고 했습니다.\nㅤ\n새해 다이어트 결심이 벌써 흐지부지되신 분, 오늘 뭐 드셨는지 한 줄 남겨 주세요.","images":[{"name":"H-123_유머_새해다이어트결심_점심메뉴고르다접음.jpg","src":"images/H-123_유머_새해다이어트결심_점심메뉴고르다접음.jpg"}],"time":"10:26","memo":"권장 시각 10:26 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"유머 · 2호 새해 다이어트 · 다른 카페 다이어트 글(아빠·형 떡국)과 화자·장면 다르게(점심 냉장고) · 실명 금지"},{"key":"c2_0102_109","num":"H-109","kind":"info","tag":"일자리","board":"시니어 일자리·소일거리","title":"거창시니어클럽, 시니어 일자리 추가모집…충원될 때까지 받아요","body":"거창시니어클럽이 2027년 시니어 일자리 참여자를 추가 모집합니다.\nㅤ\n모집은 12월 17일부터 인원이 다 찰 때까지 이어지며 토요일과 일요일, 공휴일은 쉽니다.\nㅤ\n근무 기간은 1월부터 11월까지입니다.\nㅤ\n공익활동 사업은 월 30시간 이내로 주 3~4일, 하루 3시간 일하고 활동비는 월 29만 원 이내입니다.\nㅤ\n학교 관리 지원과 자원손길단, 공공기관 봉사 같은 일이 여기에 들어갑니다.\nㅤ\n대상은 거창군에 사는 65세 이상 기초연금 수급자입니다.\nㅤ\n생계급여 수급자와 건강보험 직장가입자, 장기요양 1~5등급 판정자는 참여할 수 없습니다.\nㅤ\n역량활용 사업은 65세 이상이면 기초연금 수급 여부와 상관없이 신청할 수 있고 월 64만 2천 원을 받습니다.\nㅤ\n신청은 거창시니어클럽이나 읍·면 행정복지센터로 가셔서 하시면 됩니다.\nㅤ\n신분증과 주민등록등본, 신청서를 챙겨 가시면 됩니다.\nㅤ\n문의는 거창시니어클럽 055) 942-5442로 하시면 됩니다.\nㅤ\n(출처: 거창시니어클럽 공지(2026.12.21) · 기준일 2027.1.2)\nㅤ\n거창에 사시는 어르신이나 가족이 계시면, 이 소식 한 번 전해 주세요.","images":[{"name":"H-109_정보_거창시니어클럽_시니어일자리추가모집.jpg","src":"images/H-109_정보_거창시니어클럽_시니어일자리추가모집.jpg"}],"time":"10:48","memo":"권장 시각 10:48 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"거창시니어클럽 공지(2026-12-21) '2027년 참여자 추가 모집' — 기간 2026.12.17~모집인원 충원 시까지(토·일·공휴일 제외) · 사업기간 2027.1~11월 · 공익활동 월 30시간 이내·주 3~4일·하루 3시간·월 290,000원 이내(65세 이상 기초연금 수급자, 생계급여·직장가입자·장기요양 1~5등급 제외) · 역량활용 월 642,000원 · 거창읍 수남로 2117 · 055) 942-5442 · 2호 표기는 '시니어 일자리' 사용"},{"key":"c2_0102_110","num":"H-110","kind":"info","tag":"운동교실","board":"운동·골프·파크골프·등산·용품","title":"진해보건소 건강체조 20명·근력운동 20명, 8일까지 진해구민만","body":"진해보건소가 2027년 건강 근력운동 교실 참여자를 모집합니다.\nㅤ\n접수는 12월 28일부터 1월 8일까지입니다.\nㅤ\n대상은 진해구에 사는 주민입니다.\nㅤ\n건강체조 반은 20명을 뽑고 화요일과 목요일 오전 11시부터 낮 12시까지 65세 이상이 참여합니다.\nㅤ\n근력운동 반은 20명이고 월요일과 수요일 오후 2시부터 3시까지 성인이 듣습니다.\nㅤ\n접수는 진해대로 1101 진해보건소 2층으로 직접 방문해 하시면 됩니다.\nㅤ\n수업은 1월 둘째 주부터 12월 셋째 주까지 이어집니다.\nㅤ\n두 반 모두 정원이 20명씩이라 차면 마감되니 서둘러 방문하시는 게 좋습니다.\nㅤ\n처음 방문하실 때는 신분증을 챙기시고 편한 운동복과 실내화, 물통을 준비하시면 됩니다.\nㅤ\n문의는 진해보건소 055) 225-6187로 하시면 됩니다.\nㅤ\n(출처: 창원특례시 진해보건소 안내(2026.12) · 기준일 2027.1.2)\nㅤ\n진해에 사시는 분 가운데 새해 운동 시작하실 분 계시면 한 줄 남겨 주세요.","images":[{"name":"H-110_정보_진해보건소건강근력운동교실.jpg","src":"images/H-110_정보_진해보건소건강근력운동교실.jpg"}],"time":"11:11","memo":"권장 시각 11:11 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"진해보건소 2027년 건강 근력운동 교실 · 접수 12/28~1/8 · 진해구민 · 건강체조 20명(화·목 11~12시, 65세 이상) · 근력운동 20명(월·수 14~15시, 성인) · 진해대로 1101 2층 방문 · 055) 225-6187 · 1월 둘째 주~12월 셋째 주"}],"t2":[{"key":"c2_0102_111","num":"H-111","kind":"info","tag":"건강검진","board":"오늘의 건강·생활정보","title":"의료급여 66세 이상 건강검진, 1월부터 7개에서 12개로 늘어요","body":"의료급여를 받는 66세 이상 어르신의 건강검진 항목이 1월부터 늘어납니다.\nㅤ\n기존 7개이던 검진 항목이 12개로 확대됩니다.\nㅤ\n새로 더해지는 항목은 혈액 검사와 소변 검사, 혈압 측정, 흉부 방사선 촬영, 구강 검진입니다.\nㅤ\n노년기 건강 위험을 더 일찍 찾아내기 위한 조치입니다.\nㅤ\n2027년 검진 대상은 홀수 해에 태어나신 분입니다.\nㅤ\n병원에 가실 때는 신분증을 챙겨 가시면 됩니다.\nㅤ\n검진 가능한 병원은 건강보험공단 홈페이지나 가까운 시·군·구 보건소에서 확인하실 수 있습니다.\nㅤ\n검진 항목이 늘어난 만큼 아침을 거르고 가셔야 하는 검사도 있습니다.\nㅤ\n항목이 늘어난 만큼 검진 시간이 조금 더 걸릴 수 있습니다.\nㅤ\n올해 대상인지 헷갈리시면 가까운 보건소나 읍·면·동 주민센터에서 먼저 확인해 보세요.\nㅤ\n(출처: 보건복지부 발표(2026.12.30) 인용 보도 · 기준일 2027.1.2)\nㅤ\n올해 건강검진 받으실 계획이신지, 언제쯤 가실지 한 줄 남겨 주세요.","images":[{"name":"H-111_정보_의료급여66세이상건강검진_12개항목확대.jpg","src":"images/H-111_정보_의료급여66세이상건강검진_12개항목확대.jpg"}],"time":"13:20","memo":"권장 시각 13:20 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"보건복지부 2026.12.30 발표 인용 보도 · 1/1부터 의료급여 66세 이상 건강검진 7개→12개 항목(혈액·소변·혈압·흉부방사선·구강검진 추가) · 2027년 대상 홀수 해 출생자"},{"key":"c2_0102_121","num":"H-121","kind":"quote","tag":"글귀","board":"4070 썰·사연","title":"달력은 한 장 넘겼을 뿐인데, 마음은 새로 시작할 준비를 합니다","body":"벽에 걸린 달력을 한 장 넘겼습니다.\nㅤ\n종이 한 장이 바뀌었을 뿐인데 방 안 공기가 달라 보입니다.\nㅤ\n12월이 적힌 종이는 버리고 1월이 적힌 종이를 걸었습니다.\nㅤ\n한 살 더 먹는 건 조금 아쉽지만 새 달력을 보면 이상하게 마음이 가볍습니다.\nㅤ\n지난해 못 한 일은 접어 두고 올해는 어떤 계획을 세울지 생각해 봅니다.\nㅤ\n거창한 목표보다 매일 아침 물 한 잔 마시기 같은 작은 것부터 해 보려고 합니다.\nㅤ\n달력은 한 장 넘겼을 뿐인데 마음은 벌써 새로 시작할 준비를 합니다.\nㅤ\n이번 주에 꼭 해 볼 작은 계획 하나만 세워 두어도 좋겠습니다.\nㅤ\n새해에 달력을 바꾸고 나서 든 생각이 있으시면, 한 줄 남겨 주세요.","images":[{"name":"H-121_글귀_달력은한장넘겼을뿐인데.jpg","src":"images/H-121_글귀_달력은한장넘겼을뿐인데.jpg"}],"time":"13:44","memo":"권장 시각 13:44 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"감동 글귀 · 새해 둘째 날 달력 교체 · 짧은 담백체 · 마지막 1줄 질문"},{"key":"c2_0102_112","num":"H-112","kind":"info","tag":"대상포진","board":"오늘의 건강·생활정보","title":"거제 어르신 대상포진 사백신, 3월부터 2천 명에 10만 원 지원","body":"거제시가 2027년 대상포진 예방접종 지원을 크게 늘립니다.\nㅤ\n대상은 거제시에 1년 이상 살고 있는 65세 이상 시민 가운데 대상포진 접종을 받은 적이 없는 분입니다.\nㅤ\n지원 인원은 지난해 400명에서 2,000명으로 늘어났습니다.\nㅤ\n지원 금액은 재조합 사백신 접종비 최대 10만 원입니다.\nㅤ\n지원 기간은 3월부터 10월 초까지이고 예산이 다 닳으면 조기에 끝납니다.\nㅤ\n접종 장소도 보건소에서 위탁의료기관으로 바뀝니다.\nㅤ\n예산이 다 닳으면 조기에 끝나니 3월에 접수가 열리면 서둘러 문의하시는 게 좋습니다.\nㅤ\n대상포진 백신은 두 번에 나눠 맞는 사백신과 한 번 맞는 생백신으로 나뉩니다.\nㅤ\n어느 백신을 맞을지는 병원에서 상담한 뒤 정하시면 됩니다.\nㅤ\n접종 전에 거제시 감염관리과에 대상 여부를 확인하시면 헛걸음을 막을 수 있습니다.\nㅤ\n문의는 거제시 감염관리과 055) 639-6155로 하시면 됩니다.\nㅤ\n(출처: 거제시 2027년 달라지는 제도·롱제비티저널(2026.12.27) · 기준일 2027.1.2)\nㅤ\n거제에 계신 부모님이나 지인 가운데 해당되실 분이 있는지 한 번 살펴 주세요.","images":[{"name":"H-112_정보_거제대상포진사백신_3월부터2천명10만원.jpg","src":"images/H-112_정보_거제대상포진사백신_3월부터2천명10만원.jpg"}],"time":"14:07","memo":"권장 시각 14:07 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"거제시 2027년 주요 제도(롱제비티저널 12/27·꿈오후 12/28·경남 2027 달라지는 제도 정리) — 65세 이상(1년 이상 거주)·접종 이력 없는 시민 2,000명(400→2,000 확대) · 재조합 사백신 접종비 최대 10만 원 · 2027.3~10월 초(예산 소진 시 종료) · 접종 장소 보건소→위탁의료기관 · 문의 감염관리과 055) 639-6155 · 금액은 '최대 10만 원'으로 표기(회당 5만 원은 2026년 안내 기준)"},{"key":"c2_0102_113","num":"H-113","kind":"info","tag":"웰니스관광","board":"요양·돌봄·자격증 방","title":"산청 웰니스 관광 전문가 3기 24명, 1월 18일부터 접수·교육비 전액 국비","body":"산청 웰니스 관광 전문가 양성 과정이 3기 교육생을 모집합니다.\nㅤ\n접수는 1월 18일부터 2월 5일까지입니다.\nㅤ\n모집 인원은 24명으로 경상국립대 재학생과 산청군민, 일반인이 모두 지원할 수 있습니다.\nㅤ\n교육 기간은 3월부터 12월까지이고 매주 금요일에 진행됩니다.\nㅤ\n교육비는 전액 국비로 지원됩니다.\nㅤ\n웰니스 관광은 산청의 자연과 한방 자원을 관광과 접목한 분야입니다.\nㅤ\n교육 일정과 장소는 공고문에서 확인하시고 모집 인원이 24명으로 많지 않아 서둘러 준비하시는 게 좋습니다.\nㅤ\n문의는 산청군청 담당 부서 055) 772-3502나 경상국립대 055) 772-4740으로 하시면 됩니다.\nㅤ\n(출처: 경상국립대 보도자료(2026.12.29)·산청군 안내 · 기준일 2027.1.2)\nㅤ\n산청에 관심이 있거나 지역 관광 일을 해 보실 분 계시면 한 줄 남겨 주세요.","images":[{"name":"H-113_정보_산청웰니스관광전문가3기_24명모집.jpg","src":"images/H-113_정보_산청웰니스관광전문가3기_24명모집.jpg"}],"time":"14:31","memo":"권장 시각 14:31 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"경상국립대 보도자료(2026.12.29) · 산청 웰니스 관광 전문가 양성 3기 · 접수 1/18~2/5 · 24명(경상국립대생·산청군민·일반인) · 교육비 전액 국비 · 3~12월 매주 금요일 · 055) 772-3502·4740"},{"key":"c2_0102_115","num":"H-115","kind":"info","tag":"주민자치강좌","board":"오늘의 건강·생활정보","title":"양산 양주동 새해 강좌 접수, 요가·민요·댄스스포츠…4일부터","body":"양산시 양주동 주민자치센터가 2027년 1차 강좌 수강생을 모집합니다.\nㅤ\n접수는 1월 4일부터 7일까지 선착순으로 받습니다.\nㅤ\n수업은 1월 18일부터 4월 30일까지 진행됩니다.\nㅤ\n강좌는 교정요가와 내 몸 살리는 요가, 민요, 댄스스포츠, 참소리 풍물, 통기타, 영어회화 등입니다.\nㅤ\n수강료는 강좌마다 52,500원에서 70,000원까지입니다.\nㅤ\n양주동 주민을 우선으로 받고 정원이 덜 찬 강좌만 다른 지역 주민도 신청할 수 있습니다.\nㅤ\n신청은 양산시 통합예약 홈페이지에서 하시면 되고 마감일은 통합예약 화면에서 한 번 더 확인하시는 게 좋습니다.\nㅤ\n선착순이라 접수 첫날에 신청하시는 게 유리합니다.\nㅤ\n수강료를 최대 100% 면제받을 수 있는 지원도 있으니 주민센터에 물어보시면 좋습니다.\nㅤ\n문의는 양주동 행정복지센터 055) 365-4444로 하시면 됩니다.\nㅤ\n(출처: 양산시 고시공고(2026.12.21)·양산시 통합예약 · 기준일 2027.1.2)\nㅤ\n양주동에 사시는 분, 새해에 들어 보실 강좌가 있는지 한 줄 남겨 주세요.","images":[{"name":"H-115_정보_양산양주동주민자치센터_새해강좌접수.jpg","src":"images/H-115_정보_양산양주동주민자치센터_새해강좌접수.jpg"}],"time":"14:55","memo":"권장 시각 14:55 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"양산시 고시공고(새올, 2026.12.21) '2027년 1차 양주동 주민자치센터 프로그램 수강생 모집' — 접수 1/4~1/7 선착순 · 운영 1/18~4/30 · 요가(교정요가·내 몸 살리는 요가 C·D)·민요(경·서도)·댄스스포츠·참소리 풍물·통기타·영어회화 · 수강료 52,500~70,000원 · 양주동 주민 우선(정원 미달 시 타지역 가능) · 055) 365-4444 · ※우클(통합예약, 12/29 확인)은 접수기간을 '1/4'로만 표시 → 공고 기준 1/4~7로 안내하고 통합예약 화면에서 마감일 재확인 문구"},{"key":"c2_0102_114","num":"H-114","kind":"info","tag":"건강돌봄","board":"오늘의 건강·생활정보","title":"김해시 어르신 건강동행 100일, 65세 이상 100일 관리 시범사업","body":"김해시가 2027년부터 어르신 통합 건강돌봄 시범사업을 시작합니다.\nㅤ\n이름은 동부 어르신 건강동행 100일이고 김해시보건소와 김해시복지재단이 처음 함께하는 사업입니다.\nㅤ\n대상은 65세 이상 어르신입니다.\nㅤ\n세계보건기구의 고령자 통합돌봄 모델을 바탕으로 100일 동안 건강을 관리합니다.\nㅤ\n먼저 신체와 인지 기능, 영양 상태, 시력과 청력, 심리와 정서 상태를 종합적으로 평가합니다.\nㅤ\n다음에는 운동과 영양, 인지활동 같은 맞춤형 건강관리를 받습니다.\nㅤ\n이어 일상생활 속에서 건강 실천을 이어 가고 마지막에 다시 평가해 지속 관리로 연결합니다.\nㅤ\n동부도시보건지소와 동부노인종합복지관이 같은 건물에 있어 오갈 일이 적습니다.\nㅤ\n세부 운영 일정과 대상자 모집은 1월 업무협의체 회의에서 정해집니다.\nㅤ\n그래서 모집 공고는 아직 나오지 않았고 김해시보건소와 동부노인종합복지관 안내를 지켜보셔야 합니다.\nㅤ\n(출처: 김해시 보도자료(2026.12.29)·김해시보건소 안내 · 기준일 2027.1.2)\nㅤ\n김해 동부에 사시는 어르신이나 가족이 계시면, 이 소식 한 번 전해 주세요.","images":[{"name":"H-114_정보_김해어르신건강동행100일_시범사업.jpg","src":"images/H-114_정보_김해어르신건강동행100일_시범사업.jpg"}],"time":"15:19","memo":"권장 시각 15:19 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"김해시 보도자료(2026.12.29) '동부 어르신 건강동행 100일' 2027년 시범 · 김해시보건소·김해시복지재단 첫 공동 · WHO ICOPE 기반 65세 이상 · 100일 4단계(통합 건강평가→운동·영양·인지활동 맞춤관리→일상 실천→재평가·지속관리) · 신체·인지·영양·시력·청력·심리·정서 평가 · 동부도시보건지소·동부노인종합복지관(같은 건물) · 세부 일정·대상자 모집은 1월 업무협의체 회의에서 확정 → 모집 공고 추후"}],"t3":[{"key":"c2_0102_116","num":"H-116","kind":"info","tag":"난방꿀팁","board":"식단·영양·살림 꿀팁","title":"보일러 외출 모드, 사흘 넘게 비울 때…하루는 2~3도만 낮춰요","body":"겨울에 며칠 집을 비울 일이 생기면 보일러를 어떻게 해야 할지 고민됩니다.\nㅤ\n결론부터 말씀드리면 보일러는 완전히 끄지 마시고 외출 모드를 쓰시는 게 좋습니다.\nㅤ\n하루나 이틀 정도 짧게 비울 때는 외출 모드보다 평소보다 2~3도만 낮춰 두시면 됩니다.\nㅤ\n3일 이상 집을 비울 때는 외출 모드를 쓰시면 됩니다.\nㅤ\n외출 모드는 집 안 온도를 낮게 유지해 동파를 막아 주는 기능이 중심입니다.\nㅤ\n실내 적정 온도는 18도에서 20도 사이입니다.\nㅤ\n실내 온도를 1도 낮추면 에너지가 약 7% 절약되고 20도에서 1도 올리면 난방비가 15%가량 더 나옵니다.\nㅤ\n설 연휴처럼 오래 집을 비울 때는 수도꼭지에서 물을 조금씩 흘려보내면 동파 예방에 더 좋습니다.\nㅤ\n보일러를 꺼 둔 채 오래 비우면 배관이 얼어 수리비가 더 들 수 있습니다.\nㅤ\n돌아와 집이 추우면 온도를 한 번에 올리지 말고 조금씩 올리시면 좋습니다.\nㅤ\n(출처: 서울시·지역난방공사·한국에너지공단·가스공사 안내 정리(2027.1) · 기준일 2027.1.2)\nㅤ\n집을 비울 때 보일러를 어떻게 해 두시는지, 한 줄 남겨 주세요.","images":[{"name":"H-116_정보_보일러외출모드_사흘비울때.jpg","src":"images/H-116_정보_보일러외출모드_사흘비울때.jpg"}],"time":"18:23","memo":"권장 시각 18:23 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"서울시·지역난방공사·한국에너지공단·가스공사 안내 정리 — 보일러 끄지 말 것 · 하루 안쪽 외출은 평소보다 2~3도 낮게 · 3일 이상 비울 때 외출모드(동파 방지 성격) · 실내 18~20도 · 1도 낮추면 에너지 약 7% 절감 · 20도에서 1도 오르면 난방비 약 15% 증가"},{"key":"c2_0102_122","num":"H-122","kind":"romance","tag":"로맨스","board":"4070 썰·사연","title":"장 보러 간 남편이 40년 만에 처음 가방을 들어 주었습니다","body":"결혼한 지 마흔 해가 넘은 지인이 이런 이야기를 해 줬습니다.\nㅤ\n장날이라 남편이랑 함께 시장에 갔습니다.\nㅤ\n오랜만에 둘이 나온 거라 평소보다 짐이 많았습니다.\nㅤ\n지금까지는 무거운 가방을 늘 자기만 들었는데 그날은 달랐습니다.\nㅤ\n계산을 마치고 나오더니 남편이 가방 두 개를 한꺼번에 들어 준 겁니다.\nㅤ\n엄청난 짐은 아니었는데도 지인은 그 자리에서 한참 서 있었다고 합니다.\nㅤ\n마흔 해를 같이 살면서 처음 받아 본 배려였기 때문입니다.\nㅤ\n집에 오는 길에 왜 이제야 가방을 들어 주냐고 했더니 그런 말이 돌아왔습니다.\nㅤ\n요즘 힘들어 보여서, 하고 말입니다.\nㅤ\n농담처럼 주고받은 말이었지만 그날 저녁 밥상에 반찬이 두 가지 더 올라왔다고 합니다.\nㅤ\n오래 산 부부 사이에도 늦게 오는 위로는 있습니다.\nㅤ\n그날 이후 남편은 장 보는 날마다 가방을 먼저 들려고 한다고 합니다.\nㅤ\n남편이나 아내에게서 오랜만에 받은 고마움이 있으시면, 어떤 일이었는지 한 줄 남겨 주세요.","images":[{"name":"H-122_로맨스_장보러간남편이40년만에처음가방들어줌.jpg","src":"images/H-122_로맨스_장보러간남편이40년만에처음가방들어줌.jpg"}],"time":"18:47","memo":"권장 시각 18:47 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"4070 로맨스 · 장날 부부 · 지인 이야기 전달체 · 실명 금지 · 마지막 1줄 질문"},{"key":"c2_0102_118","num":"H-118","kind":"info","tag":"일자리대기","board":"시니어 일자리·소일거리","title":"시니어 일자리 대기자 신청, 창원시니어클럽은 연중 받아요","body":"창원시니어클럽이 2027년 시니어 일자리 대기자를 연중 받고 있습니다.\nㅤ\n해마다 12월에 하는 통합 모집은 지난 12월 14일에 끝났습니다.\nㅤ\n하지만 자리가 나면 선발하기 때문에 그 뒤에도 신청을 계속 받습니다.\nㅤ\n참여 자격은 사업마다 조금씩 다릅니다.\nㅤ\n공익활동 사업은 창원시에 사는 65세 이상 기초연금 수급자나 기준을 맞춘 직역연금 수급자가 대상입니다.\nㅤ\n역량활용 사업은 65세 이상이면 기초연금 수급 여부와 상관없이 신청할 수 있습니다.\nㅤ\n공동체사업단은 60세 이상이면 됩니다.\nㅤ\n생계급여 수급자와 건강보험 직장가입자, 장기요양 1~5등급 판정자는 참여할 수 없습니다.\nㅤ\n신청은 창원시니어클럽으로 직접 방문하시면 되고 신분증과 주민등록등본을 챙겨 가시면 됩니다.\nㅤ\n주소는 창원시 의창구 의안로50번길 4-1 2층입니다.\nㅤ\n문의는 055) 266-5246으로 하시면 됩니다.\nㅤ\n(출처: 창원시니어클럽 공지(2026.11.26)·창원시 복지 안내 · 기준일 2027.1.2)\nㅤ\n올해 일자리를 찾고 계신 분이나 가족이 있으시면, 어떤 일을 원하시는지 한 줄 남겨 주세요.","images":[{"name":"H-118_정보_창원시니어클럽_시니어일자리대기자연중신청.jpg","src":"images/H-118_정보_창원시니어클럽_시니어일자리대기자연중신청.jpg"}],"time":"19:11","memo":"권장 시각 19:11 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"창원시니어클럽 공지(2026.11.26) '2027년 통합 모집' — 통합모집 12/1~12/14 종료 후에도 연중 대기자 신청 · 공익활동 65세 이상 기초연금·직역연금 수급자 / 역량활용 65세 이상 / 공동체사업단 60세 이상 · 활동기간 2027.1~12 · 공익활동 월 최대 29만 원(일 3시간·월 30시간) · 역량활용 월 70~80만 원 · 신분증·주민등록등본(3개월 이내 상세)·자격증 사본 · 의창구 의안로50번길 4-1 2층 · 055) 266-5246 · 2호 금지어(일자리 앞 표현) 미사용 확인"},{"key":"c2_0102_106","num":"H-106","kind":"share","tag":"걷기인증","board":"오늘의 건강·생활정보","title":"새해 첫 주말 만보기 숫자 한 줄 인증, 오늘 몇 걸음이세요","body":"새해 첫 주말입니다.\nㅤ\n1월 2일 토요일은 운동을 새로 시작하기에 기억에 남기 좋은 날입니다.\nㅤ\n오늘 하루 몇 걸음 걸으셨는지 만보기 숫자 한 줄만 댓글로 남겨 주세요.\nㅤ\n백 걸음도 좋고 만 걸음도 좋습니다.\nㅤ\n휴대폰에 찍힌 숫자를 그대로 적어 주시면 됩니다.\nㅤ\n오늘은 아침 기온이 영하 6도까지 내려가니 바깥을 오래 걷기 어려우셨다면 계단 오르기나 실내 걷기로 채우셔도 좋습니다.\nㅤ\n숫자를 남겨 주시면 제가 하나씩 읽고 답글 달아 드리겠습니다.\nㅤ\n내일 다시 돌아보면 첫 주말의 한 줄이 꽤 힘이 됩니다.\nㅤ\n새해 첫 주말, 오늘 몇 걸음으로 시작하셨는지 한 줄만 남겨 주세요.","images":[{"name":"H-106_참여_새해첫주말걸음수_만보기한줄인증.jpg","src":"images/H-106_참여_새해첫주말걸음수_만보기한줄인증.jpg"}],"time":"19:43","memo":"권장 시각 19:43 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"이월(1/1 미게시 H-106, 제목 수정 '새해 첫 주말') · 배경 boards_0101_bg/h106.png 재사용 · 걷기 숫자 한 줄 인증 참여 · 댓글로 · 마지막 1줄 질문 1개"},{"key":"c2_0102_120","num":"H-120","kind":"info","tag":"계절건강","board":"식단·영양·살림 꿀팁","title":"소한 지나며 몸 데우는 대추·생강차, 어르신은 목마름을 못 느껴요","body":"1월 5일은 스물네 절기 가운데 소한입니다.\nㅤ\n소한은 대한 다음으로 추운 때라 해서 붙은 이름입니다.\nㅤ\n이 무렵에는 몸을 데워 주는 차를 한 잔씩 챙겨 드시면 좋습니다.\nㅤ\n대추는 따뜻한 성질이고 생강은 몸을 덥혀 주는 재료입니다.\nㅤ\n대추 몇 알과 생강 편을 넣고 물에 은근하게 달이면 향이 좋습니다.\nㅤ\n나이가 들면 목이 말라도 갈증을 잘 못 느끼는 분들이 있습니다.\nㅤ\n그래서 물을 잘 안 드시게 되고 몸이 마르기 쉽습니다.\nㅤ\n하루에 몇 번씩 따뜻한 차를 한 잔씩 마시면 수분을 보충하는 데 도움이 됩니다.\nㅤ\n당뇨가 있으신 분은 설탕이나 꿀을 넣지 말고 그냥 드시는 게 좋습니다.\nㅤ\n생강은 껍질을 벗겨 얇게 썰어 넣으면 향이 구수합니다.\nㅤ\n하루에 한두 잔이면 충분하고 잠자리에 너무 가까운 시간은 피하시는 게 좋습니다.\nㅤ\n(출처: 질병관리청 국가건강정보포털·농촌진흥청 식생활 안내(2027.1) · 기준일 2027.1.2)\nㅤ\n겨울에 즐겨 드시는 따뜻한 차가 있으시면, 한 줄 남겨 주세요.","images":[{"name":"H-120_정보_소한무렵대추생강차_목마름못느껴요.jpg","src":"images/H-120_정보_소한무렵대추생강차_목마름못느껴요.jpg"}],"time":"20:14","memo":"권장 시각 20:14 · 회차 안 10~25분 간격 · 정시·30분 회피 · 다른 카페와 같은 분 금지","note":"계절 건강 정보 · 소한 1/5 · 대추·생강차로 수분 보충 · 나이가 들면 갈증 감지 둔해짐 · 12/29 식단 글의 '목마르지 않아도 물'과 다른 각도(차·수분) · 당뇨 있으면 당분 없는 차 권장"}]};
+
+const KIND_LABEL = {"info": "정보", "hook": "후킹 썰", "quote": "감동 글귀", "romance": "로맨스", "trip": "여행·맛집", "share": "참여", "humor": "유머", "moving": "감동"};
+const TAB_ALIAS = {};
+let curTab = localStorage.getItem('c2_0102_104a842421b0_tab') || 't1';
+const tabFromUrl = () => { let k = new URLSearchParams(location.search).get('tab') || ''; if (!k && location.hash.length > 1) { try { k = decodeURIComponent(location.hash.slice(1)); } catch (e) { k = location.hash.slice(1); } } if (TAB_ALIAS[k]) k = TAB_ALIAS[k]; return DATA[k] ? k : ''; };
+if (tabFromUrl()) curTab = tabFromUrl();
+if (!DATA[curTab]) curTab = 't1';
+const listEl = document.getElementById('list');
+const toastEl = document.getElementById('toast');
+const hideDoneEl = document.getElementById('hideDone');
+hideDoneEl.checked = localStorage.getItem('c2_0102_104a842421b0_hide') === '1';
+let toastTimer = null;
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+function isDone(k) { return localStorage.getItem('c2_0102_104a842421b0_done_' + k) === '1'; }
+function setDone(k, v) {
+  if (v) localStorage.setItem('c2_0102_104a842421b0_done_' + k, '1');
+  else localStorage.removeItem('c2_0102_104a842421b0_done_' + k);
+}
+function copyText(ta, label) {
+  ta.focus(); ta.select();
+  try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+  const done = () => toast(label + ' 복사됐어요 · Ctrl+V');
+  const fallback = () => {
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    toast(ok ? label + ' 복사됐어요 · Ctrl+V' : label + ' 선택됨 · Ctrl+C 해 주세요');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+function execCopyImg(imgEl) {
+  try {
+    const box = document.createElement('div');
+    box.contentEditable = 'true';
+    box.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    const t = document.createElement('img');
+    t.src = imgEl.currentSrc || imgEl.src;
+    box.appendChild(t);
+    document.body.appendChild(box);
+    const sel = window.getSelection();
+    const r = document.createRange();
+    r.selectNode(t);
+    sel.removeAllRanges();
+    sel.addRange(r);
+    const ok = document.execCommand('copy');
+    sel.removeAllRanges();
+    document.body.removeChild(box);
+    return ok;
+  } catch (e) { return false; }
+}
+function copyImage(imgEl) {
+  const FAIL = '사진 위 우클릭 → 이미지 복사 해 주세요';
+  const fallback = () => {
+    toast(execCopyImg(imgEl) ? '사진 복사됐어요 · 당근에서 Ctrl+V!' : FAIL);
+  };
+  if (!imgEl.complete || !imgEl.naturalWidth) {
+    toast('사진을 아직 불러오는 중이에요 · 잠깐 뒤 다시 눌러 주세요');
+    return;
+  }
+  try {
+    const c = document.createElement('canvas');
+    c.width = imgEl.naturalWidth;
+    c.height = imgEl.naturalHeight;
+    c.getContext('2d').drawImage(imgEl, 0, 0);
+    if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
+      c.toBlob((blob) => {
+        if (!blob) { fallback(); return; }
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(() => {
+          toast('사진 복사됐어요 · 당근에서 Ctrl+V!');
+        }).catch(fallback);
+      }, 'image/png');
+    } else {
+      fallback();
+    }
+  } catch (e) {
+    fallback();
+  }
+}
+function autoH(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight + 4, 420) + 'px';
+}
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === curTab));
+  const items = DATA[curTab];
+  let d = 0; items.forEach(p => { if (isDone(p.key)) d++; });
+  document.getElementById('doneCnt').textContent = String(d);
+  document.getElementById('totCnt').textContent = String(items.length);
+
+  const shown = hideDoneEl.checked ? items.filter(p => !isDone(p.key)) : items;
+  listEl.innerHTML = '';
+  if (!shown.length) {
+    listEl.innerHTML = '<div class="empty">이 탭은 다 올렸어요!</div>';
+    return;
+  }
+  shown.forEach(p => {
+    const done = isDone(p.key);
+    const card = document.createElement('article');
+    card.className = 'card' + (done ? ' done' : '');
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    const info = document.createElement('div');
+    const kindLbl = KIND_LABEL[p.kind] || p.kind;
+    const kindTagHtml = '<span class="tag kind k-' + p.kind + '">' + kindLbl + '</span>';
+    const tagHtml = (kindLbl === p.tag) ? '' : '<span class="tag">' + p.tag + '</span>';
+    info.innerHTML = '<div class="meta"><span class="time-badge">' + (p.time || '') + '</span><span class="num">#' + p.num + '</span>' + kindTagHtml + tagHtml + '<span class="brd">' + p.board + '</span></div>';
+    const h2 = document.createElement('h2'); h2.className = 'card-title'; h2.textContent = p.title;
+    info.appendChild(h2);
+    if (p.memo) { const memoEl = document.createElement('div'); memoEl.className = 'memo'; memoEl.textContent = p.memo; info.appendChild(memoEl); }
+    if (p.note) { const noteEl = document.createElement('div'); noteEl.className = 'note-line'; noteEl.textContent = '메모: ' + p.note; info.appendChild(noteEl); }
+
+    const dbtn = document.createElement('button');
+    dbtn.className = 'done-btn';
+    dbtn.type = 'button';
+    dbtn.textContent = done ? '✓ 올림' : '올림 체크';
+    const toggle = (e) => {
+      if (e) e.stopPropagation();
+      const now = !isDone(p.key);
+      setDone(p.key, now);
+      toast(now ? '#' + p.num + ' 올림 표시했어요' : '#' + p.num + ' 표시 풀었어요');
+      render();
+    };
+    dbtn.addEventListener('click', toggle);
+    head.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      if (card.classList.contains('done')) card.classList.remove('done');
+      else card.classList.add('done');
+      card.querySelectorAll('textarea').forEach(autoH);
+    });
+    head.append(info, dbtn);
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const imgCol = document.createElement('div');
+    imgCol.className = 'img-col';
+    p.images.forEach(imObj => {
+      const box = document.createElement('div'); box.className = 'img-box';
+      const im = document.createElement('img');
+      im.src = imObj.src;
+      im.alt = p.title;
+      im.draggable = true;
+      im.crossOrigin = 'anonymous';
+      im.decoding = 'async';
+      im.addEventListener('error', () => {
+        const h = document.createElement('div');
+        h.className = 'img-hint';
+        h.textContent = '사진을 불러오지 못했어요 · 새로고침 해 주세요';
+        imgCol.appendChild(h);
+      });
+      const acts = document.createElement('div'); acts.className = 'img-actions';
+      const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn primary full'; cb.textContent = '사진 복사';
+      cb.addEventListener('click', () => copyImage(im));
+      const save = document.createElement('a');
+      save.className = 'btn link';
+      save.href = imObj.src;
+      save.download = imObj.name;
+      save.textContent = '저장';
+      save.addEventListener('click', () => { toast('다운로드 폴더에 저장됐어요'); });
+      acts.append(cb, save);
+      box.append(im, acts);
+      imgCol.appendChild(box);
+      const hint = document.createElement('div'); hint.className = 'img-hint';
+      hint.textContent = '③ 사진 복사·저장 · ' + imObj.name;
+      imgCol.appendChild(hint);
+    });
+
+    const fields = document.createElement('div'); fields.className = 'fields';
+    const mk = (lbl, val, primary, rows) => {
+      const f = document.createElement('div'); f.className = 'field';
+      const fh = document.createElement('div'); fh.className = 'field-head';
+      const fl = document.createElement('span'); fl.className = 'field-label'; fl.textContent = lbl;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (primary ? ' primary' : ''); b.textContent = '복사';
+      const ta = document.createElement('textarea'); ta.className = 'copy-ta'; ta.readOnly = true; ta.rows = rows; ta.value = val;
+      b.addEventListener('click', () => copyText(ta, lbl));
+      fh.append(fl, b); f.append(fh, ta); fields.appendChild(f);
+      return ta;
+    };
+    const t1 = mk('① 게시판명 (게시판 선택)', p.board, false, 1);
+    const t2 = mk('② 제목', p.title, false, 2);
+    const t3 = mk('④ 본문 (끝줄 질문 포함)', p.body, true, 6);
+
+    body.append(imgCol, fields);
+    card.append(head, body);
+    listEl.appendChild(card);
+    requestAnimationFrame(() => { autoH(t1); autoH(t2); autoH(t3); });
+  });
+}
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    curTab = t.dataset.tab;
+    localStorage.setItem('c2_0102_104a842421b0_tab', curTab);
+    window.scrollTo(0, 0);
+    render();
+  });
+});
+hideDoneEl.addEventListener('change', () => {
+  localStorage.setItem('c2_0102_104a842421b0_hide', hideDoneEl.checked ? '1' : '0');
+  render();
+});
+window.addEventListener('hashchange', () => { const k = tabFromUrl(); if (k) { curTab = k; window.scrollTo(0, 0); render(); } });
+render();
+
+</script>
+</body>
+</html>
